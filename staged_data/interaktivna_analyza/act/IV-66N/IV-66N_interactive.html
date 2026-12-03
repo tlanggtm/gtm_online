@@ -1,0 +1,690 @@
+<html>
+<head><meta charset="utf-8" />
+<style>
+.js-plotly-plot .hoverlayer g.axistext[data-axid="x"] { display: none !important; }
+.js-plotly-plot .hoverlayer,
+.js-plotly-plot .hoverlayer .hovertext {
+    transition: none !important;
+    animation: none !important;
+}
+.plotly-preview-container {
+    position: relative;
+    width: 1500px;
+    margin: 0 auto;
+}
+.plotly-depth-summary {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 10;
+    margin: 0;
+    padding: 0 4px;
+    font: 10px Arial, sans-serif;
+}
+.plotly-depth-summary table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.plotly-depth-summary caption {
+    padding: 5px;
+    color: #526170;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: left;
+}
+.plotly-depth-summary th,
+.plotly-depth-summary td {
+    border-bottom: 1px solid #e1e6ed;
+    padding: 5px 7px;
+    font-size: 9px;
+    text-align: center;
+    white-space: nowrap;
+}
+.plotly-depth-summary th:first-child,
+.plotly-depth-summary td:first-child {
+    width: 26px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+.plotly-depth-summary th:last-child,
+.plotly-depth-summary td:last-child {
+    width: 105px;
+}
+.plotly-depth-summary th {
+    background: #e9eef5;
+    color: #263238;
+    font-weight: 600;
+}
+.plotly-depth-summary .depth-color-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.plotly-depth-summary .selection-status {
+    min-height: 16px;
+    padding-top: 3px;
+    color: #8a4b08;
+    text-align: right;
+}
+</style>
+
+</head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="plotly_IV-66N" class="plotly-graph-div" style="height:900px; width:1500px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plotly_IV-66N")) {                    Plotly.newPlot(                        "plotly_IV-66N",                        [{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-05-13","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-05-25","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtj\u002f1EYGsI\u002fC2P\u002fURgawj8LY\u002f9RGBrCPwtj\u002f1EYGsI\u002fC2P\u002fURgawj+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZnJP5qZmZmZmck\u002f2u2\u002fxSWfzL\u002fa7b\u002fFJZ\u002fMv9rtv8Uln8y\u002f2u2\u002fxSWfzL8PSUhiEz3Uvw9JSGITPdS\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD+amZmZmZnJP9rtv8Uln8w\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGsI\u002fC2P\u002fURgawj8LY\u002f9RGBrCP9rtv8Uln8w\u002fD0lIYhM91D9fJqjlHVHgPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-06-08","showlegend":false,"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fmpmZmZmZuT8PSUhiEz3UP5qZmZmZmck\u002f2u2\u002fxSWfzD8zMzMzMzPTP5DhTdBVE9e\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPzMzMzMzM9M\u002fMzMzMzMz0z8zMzMzMzPTPzMzMzMzM9M\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj8LY\u002f9RGBrSPwtj\u002f1EYGtI\u002fD0lIYhM91D8PSUhiEz3UPw9JSGITPdQ\u002fD0lIYhM91D8zMzMzMzPTPzMzMzMzM9M\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT\u002fa7b\u002fFJZ\u002fMvwAAAAAAAAAAMzMzMzMz0z\u002fHSbbC\u002f3bjPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-06-22","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002f2u2\u002fxSWfzD+amZmZmZnJPw9JSGITPdS\u002fD0lIYhM91L+Q4U3QVRPXv5DhTdBVE9e\u002fkOFN0FUT17\u002fa7b\u002fFJZ\u002fcv9rtv8Uln9y\u002fD0lIYhM91L+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj8LY\u002f9RGBrSP48U\u002f3okJ9s\u002fkOFN0FUT1z8PSUhiEz3UP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002fC2P\u002fURga0j+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z\u002fa7b\u002fFJZ\u002fcPw9JSGITPdQ\u002fMzMzMzMz0z+MA0th117ovw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-07-06","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002f2u2\u002fxSWfzD8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8zMzMzMzPTPzMzMzMzM9M\u002fD0lIYhM91L8PSUhiEz3Uvw9JSGITPdS\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fMzMzMzMz0z+amZmZmZm5P5qZmZmZmbk\u002f2u2\u002fxSWfzD+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002fC2P\u002fURga0j+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+m4X\u002fXS2PaPzMzMzMzM9M\u002fC2P\u002fURgawj+Q4U3QVRPXvw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-07-20","showlegend":false,"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPw9JSGITPdQ\u002fD0lIYhM91D8zMzMzMzPTPzMzMzMzM9M\u002fMzMzMzMz0z+amZmZmZnZP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fD0lIYhM91D\u002fa7b\u002fFJZ\u002fcP9rtv8Uln9w\u002fAAAAAAAA4D+Q4U3QVRPXPwAAAAAAAOA\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z\u002fa7b\u002fFJZ\u002fcP5DhTdBVE9c\u002f2u2\u002fxSWf3D+m4X\u002fXS2PaP5qZmZmZmck\u002fC2P\u002fURga0r+Q4U3QVRPnvw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-08-03","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fMO39mnqDmv6bhf9dLY9o\u002fmpmZmZmZuT+amZmZmZnZPzMzMzMzM9M\u002fMzMzMzMz0z+m4X\u002fXS2PavwAAAAAAAOC\u002fC2P\u002fURgawj8LY\u002f9RGBrSPw9JSGITPdQ\u002fD0lIYhM91D+m4X\u002fXS2PaP6bhf9dLY9o\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fAAAAAAAA4D8AAAAAAADgPwAAAAAAAOA\u002fpuF\u002f10tj2j8LY\u002f9RGBrSP9rtv8Uln8w\u002fMzMzMzMz0z9fJqjlHVHgP18mqOUdUeA\u002fXa4g6oY74T\u002fa7b\u002fFJZ\u002fcP7RPKT63qOI\u002fXa4g6oY74T9driDqhjvhPw9JSGITPeQ\u002fD0lIYhM95D8gY5Kz3UvnPyBjkrPdS+c\u002fpuF\u002f10tj6j+gJsPnK\u002frsP2ZmZmZmZuY\u002fXa4g6oY74T+0Tyk+t6jiPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-08-17","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjv6bhf9dLY9o\u002fAAAAAAAAAAAzMzMzMzPTP5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j8PSUhiEz3UP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z8PSUhiEz3UPw9JSGITPdQ\u002fpuF\u002f10tj2j+m4X\u002fXS2PaP6bhf9dLY9o\u002fkOFN0FUT1z8PSUhiEz3UPzMzMzMzM9M\u002fXyao5R1R4D8PSUhiEz3kPw9JSGITPeQ\u002fY\u002fJPVFx35T+0Tyk+t6jiP2PyT1Rcd+U\u002ftE8pPreo4j+0Tyk+t6jiP12uIOqGO+E\u002fXa4g6oY74T8PSUhiEz3kPw9JSGITPeQ\u002fzDt\u002fZp6g5j+amZmZmZnpP8w7f2aeoOY\u002fXa4g6oY74T\u002fa7b\u002fFJZ\u002fcPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-08-31","showlegend":false,"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT+Q4U3QVRPXvwAAAAAAAOC\u002f2u2\u002fxSWfzD+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZyT+amZmZmZnJPzMzMzMzM9M\u002fMzMzMzMz0z8PSUhiEz3Uvw9JSGITPdS\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002f2u2\u002fxSWfzD\u002fa7b\u002fFJZ\u002fcP9rtv8Uln9w\u002fAAAAAAAA4D+PFP96JCfbP7RPKT63qOI\u002ftE8pPreo4j+0Tyk+t6jiP2PyT1Rcd+U\u002fIGOSs91L5z+m4X\u002fXS2PqP6bhf9dLY+o\u002foCbD5yv67D+amZmZmZnxP6j0l5t34\u002fE\u002f5qfJvT668j\u002faURTWh9z0Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-09-14","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP9rtv8Uln9w\u002fmpmZmZmZuT8PSUhiEz3UP9rtv8Uln8w\u002f2u2\u002fxSWfzD8zMzMzMzPTP5DhTdBVE9e\u002fC2P\u002fURga0j8PSUhiEz3UPwtj\u002f1EYGtI\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPw9JSGITPdQ\u002fMzMzMzMz0z8zMzMzMzPTPzMzMzMzM9M\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fD0lIYhM91D+m4X\u002fXS2PaP9rtv8Uln9w\u002f2u2\u002fxSWf3D+Q4U3QVRPXP9rtv8Uln9w\u002f2u2\u002fxSWf3D9driDqhjvhP12uIOqGO+E\u002fx0m2wv924z\u002fMO39mnqDmP8w7f2aeoOY\u002fzczMzMzM7D\u002fTISIMLqzxPyMPKJYoPvI\u002f5qfJvT668j\u002fSNUogzofzPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-09-28","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002fD0lIYhM91D+m4X\u002fXS2Pav48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8PSUhiEz3UPzMzMzMzM9M\u002fMzMzMzMz0z+m4X\u002fXS2Pav5qZmZmZmdk\u002fmpmZmZmZ2T8AAAAAAADgP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fMzMzMzMz0z+m4X\u002fXS2PaP18mqOUdUeA\u002f2u2\u002fxSWf3D+Q4U3QVRPXP9rtv8Uln9w\u002fpuF\u002f10tj2j9fJqjlHVHgP18mqOUdUeA\u002fMzMzMzMz4z8zMzMzMzPjPzMzMzMzM+M\u002fmpmZmZmZ6T\u002fNzMzMzMzsPyrkGZymgO0\u002flm1sE51b7j88Ss7+OGP7Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2026-10-12","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT+m4X\u002fXS2Pav48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002fC2P\u002fURga0j8PSUhiEz3UP6bhf9dLY9o\u002fpuF\u002f10tj2j+amZmZmZnZP5qZmZmZmdk\u002fmpmZmZmZ2T8AAAAAAADgPwAAAAAAAOA\u002fpuF\u002f10tj2j8LY\u002f9RGBrSP9rtv8Uln8w\u002fD0lIYhM91D+amZmZmZnZP5qZmZmZmdk\u002fmpmZmZmZ2T8zMzMzMzPTP6bhf9dLY9o\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fXyao5R1R4D9fJqjlHVHgP18mqOUdUeA\u002fx0m2wv924z8PSUhiEz3kP2PyT1Rcd+U\u002f484kXQaH6z+Azcs0Y6b5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,0.7,0.0,0.0],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.1,0.1,0.1],[-18.5,0.4123105625617661,0.10000000000000003,0.10000000000000003],[-18.0,0.3,0.0,0.0],[-17.5,0.3,0.09999999999999998,0.09999999999999998],[-17.0,-0.447213595499958,-0.1,-0.1],[-16.5,-0.5,-0.10000000000000003,-0.10000000000000003],[-16.0,0.223606797749979,-0.1,-0.1],[-15.5,0.1,-0.2,-0.2],[-15.0,0.2,-0.2,-0.2],[-14.5,0.2,-0.2,-0.2],[-14.0,-0.31622776601683794,-0.2,-0.2],[-13.5,-0.31622776601683794,-0.22360679774997902,-0.22360679774997902],[-13.0,-0.4123105625617661,-0.2,-0.2],[-12.5,-0.447213595499958,-0.2,-0.2],[-12.0,-0.447213595499958,-0.2,-0.2],[-11.5,-0.4123105625617661,-0.1,-0.1],[-11.0,-0.5385164807134505,-0.2,-0.2],[-10.5,-0.5099019513592785,-0.1,-0.1],[-10.0,-0.31622776601683794,-0.22360679774997902,-0.22360679774997902],[-9.5,0.2,-0.2,-0.2],[-9.0,0.1,-0.2,-0.2],[-8.5,0.1,-0.22360679774997896,-0.22360679774997896],[-8.0,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-7.5,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-7.0,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-6.5,0.2,-0.09999999999999998,-0.09999999999999998],[-6.0,0.31622776601683794,-0.10000000000000003,-0.10000000000000003],[-5.5,0.3,-0.10000000000000003,-0.10000000000000003],[-5.0,0.4,0.0,0.0],[-4.5,0.4,0.0,0.0],[-4.0,0.5099019513592785,0.0,0.0],[-3.5,0.6082762530298219,0.09999999999999998,0.09999999999999998],[-3.0,0.6,0.1414213562373095,0.1414213562373095],[-2.5,0.7071067811865475,0.09999999999999998,0.09999999999999998],[-2.0,0.7071067811865475,0.1414213562373095,0.1414213562373095],[-1.5,0.7615773105863908,0.09999999999999998,0.09999999999999998],[-1.0,0.9219544457292886,0.09999999999999998,0.09999999999999998],[-0.5,1.5132745950421556,-0.14142135623730956,-0.14142135623730956]],"hovertemplate":"Hl. %{customdata[0]:.1f} m\u003cbr\u003eR %{customdata[1]:.1f} mm\u003cbr\u003e\u0394 %{customdata[2]:.1f} mm\u003cbr\u003e\u03bd %{customdata[3]:.1f} mm\u002fmes.\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"black","width":3},"mode":"lines","name":"Deform\u00e1cia","showlegend":false,"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fmpmZmZmZuT+m4X\u002fXS2PaPzMzMzMzM9M\u002fMzMzMzMz0z\u002fa7b\u002fFJZ\u002fcvwAAAAAAAOC\u002f2u2\u002fxSWfzD+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uvw9JSGITPdS\u002fpuF\u002f10tj2r\u002fa7b\u002fFJZ\u002fcv9rtv8Uln9y\u002fpuF\u002f10tj2r9driDqhjvhv18mqOUdUeC\u002fD0lIYhM91L+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT8PSUhiEz3UPw9JSGITPdQ\u002fD0lIYhM91D+amZmZmZnJPw9JSGITPdQ\u002fMzMzMzMz0z+amZmZmZnZP5qZmZmZmdk\u002fXyao5R1R4D\u002fHSbbC\u002f3bjPzMzMzMzM+M\u002fzDt\u002fZp6g5j\u002fMO39mnqDmP4wDS2HXXug\u002fKeQZnKaA7T\u002fiLflrXzb4Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_0","line":{"color":"#d62728","width":2},"mode":"lines","name":"Hl. -0.5 m","showlegend":true,"visible":true,"x":["2026-05-13T00:00:00.000000000","2026-05-25T00:00:00.000000000","2026-06-08T00:00:00.000000000","2026-06-22T00:00:00.000000000","2026-07-06T00:00:00.000000000","2026-07-20T00:00:00.000000000","2026-08-03T00:00:00.000000000","2026-08-17T00:00:00.000000000","2026-08-31T00:00:00.000000000","2026-09-14T00:00:00.000000000","2026-09-28T00:00:00.000000000","2026-10-12T00:00:00.000000000","2026-11-11T00:00:00.000000000"],"y":[0.0,0.51,0.61,-0.76,-0.36,-0.72,0.58,0.45,1.3,1.22,1.71,1.6,1.51],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_1","line":{"color":"#1f77b4","width":2},"mode":"lines","name":"Selected depth slot 2","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_2","line":{"color":"#2ca02c","width":2},"mode":"lines","name":"Selected depth slot 3","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_3","line":{"color":"#ff7f0e","width":2},"mode":"lines","name":"Selected depth slot 4","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_4","line":{"color":"#9467bd","width":2},"mode":"lines","name":"Selected depth slot 5","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#555555","dash":"dot","width":1},"mode":"lines","name":"Selected date","showlegend":false,"x":["2026-11-11T00:00:00","2026-11-11T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","marker":{"color":["#d62728"],"line":{"color":"white","width":1.5},"size":10},"mode":"markers","name":"Selected depths","showlegend":false,"x":[1.51],"y":[-0.5],"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_0","line":{"color":"#d62728","width":1.5},"mode":"lines","name":"History slot 1","opacity":0.35,"r":[0.0,0.51,0.61,0.76,0.36,0.72,0.58,0.45,1.3,1.22,1.71,1.6],"showlegend":false,"theta":[244.0,255.31,324.54,357.2,7.69,30.31,303.04,307.43,276.47,278.99,237.29,247.58],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_0","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 1","r":[0,1.6],"showlegend":false,"theta":[0,247.58],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#d62728","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 1","r":[1.51],"showlegend":false,"theta":[251.59],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 1","r":[0.51,0.64,0.41,0.41,0.41,0.91,0.14,0.95,0.1,1.14,0.32,0.14],"showlegend":false,"theta":[255.31,12.66,49.96,168.04,49.96,250.34,109.0,262.43,64.0,191.87,352.43,19.0],"visible":true,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#d62728","width":3},"marker":{"color":"#d62728","size":8},"mode":"lines+markers","name":"Increment slot 1","r":[0,0.14],"showlegend":false,"theta":[0,19.0],"visible":true,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 1","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_1","line":{"color":"#1f77b4","width":1.5},"mode":"lines","name":"History slot 2","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_1","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1f77b4","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1f77b4","width":3},"marker":{"color":"#1f77b4","size":8},"mode":"lines+markers","name":"Increment slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_2","line":{"color":"#2ca02c","width":1.5},"mode":"lines","name":"History slot 3","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_2","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2ca02c","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2ca02c","width":3},"marker":{"color":"#2ca02c","size":8},"mode":"lines+markers","name":"Increment slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_3","line":{"color":"#ff7f0e","width":1.5},"mode":"lines","name":"History slot 4","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_3","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ff7f0e","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff7f0e","width":3},"marker":{"color":"#ff7f0e","size":8},"mode":"lines+markers","name":"Increment slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_4","line":{"color":"#9467bd","width":1.5},"mode":"lines","name":"History slot 5","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_4","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#9467bd","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#9467bd","width":3},"marker":{"color":"#9467bd","size":8},"mode":"lines+markers","name":"Increment slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.21],"title":{"text":"Resultant [mm]"},"range":[-1,2],"showspikes":false,"hoverformat":".1f"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Depth [m]"},"range":[-20.5,0],"showspikes":false},"xaxis2":{"anchor":"y2","domain":[0.2712,0.6759999999999999],"title":{"text":"Date"},"showticklabels":true,"showspikes":true,"spikemode":"across","spikesnap":"data","spikethickness":1,"hoverformat":"%d.%m.%Y"},"yaxis2":{"anchor":"x2","domain":[0.54,1.0],"title":{"text":"Deformation [mm]"}},"polar":{"domain":{"x":[0.69,0.99],"y":[0.66,0.98]},"angularaxis":{"direction":"clockwise","rotation":90,"tickmode":"array","tickvals":[0,90,180,270],"ticktext":["Sever\u003cbr\u003e0"]},"radialaxis":{"range":[0,1.7973104907054873]}},"polar2":{"domain":{"x":[0.69,0.99],"y":[0.3,0.58]},"angularaxis":{"direction":"clockwise","rotation":90,"tickmode":"array","tickvals":[0,90,180,270],"ticktext":["Sever\u003cbr\u003e0"]},"radialaxis":{"range":[0,1.539]}},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Deformation vs. Depth","x":0.0,"xanchor":"left","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Deformation vs. Date","x":0.27,"xanchor":"left","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Azimuth","x":0.69,"xanchor":"left","xref":"paper","y":0.99,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Increment","x":0.69,"xanchor":"left","xref":"paper","y":0.6,"yanchor":"bottom","yref":"paper"}],"transition":{"duration":0},"legend":{"orientation":"v","x":0.65,"xanchor":"left","y":1.0,"yanchor":"top","groupclick":"togglegroup"},"margin":{"l":70,"r":140,"t":85,"b":110},"title":{"text":"IV-66N \u2014 11.11.2026"},"meta":{"div_id":"plotly_IV-66N","selected_depth_trace_indices":[14,15,16,17,18],"frame_anchor_arrows":{"2026-05-13T00:00:00":[],"2026-05-25T00:00:00":[],"2026-06-08T00:00:00":[],"2026-06-22T00:00:00":[],"2026-07-06T00:00:00":[],"2026-07-20T00:00:00":[],"2026-08-03T00:00:00":[],"2026-08-17T00:00:00":[],"2026-08-31T00:00:00":[],"2026-09-14T00:00:00":[],"2026-09-28T00:00:00":[],"2026-10-12T00:00:00":[],"2026-11-11T00:00:00":[]},"base_annotation_count":4,"polar_data":{"dates":["2026-05-13T00:00:00","2026-05-25T00:00:00","2026-06-08T00:00:00","2026-06-22T00:00:00","2026-07-06T00:00:00","2026-07-20T00:00:00","2026-08-03T00:00:00","2026-08-17T00:00:00","2026-08-31T00:00:00","2026-09-14T00:00:00","2026-09-28T00:00:00","2026-10-12T00:00:00","2026-11-11T00:00:00"],"depths":["-0.5","-1.0","-1.5","-2.0","-2.5","-3.0","-3.5","-4.0","-4.5","-5.0","-5.5","-6.0","-6.5","-7.0","-7.5","-8.0","-8.5","-9.0","-9.5","-10.0","-10.5","-11.0","-11.5","-12.0","-12.5","-13.0","-13.5","-14.0","-14.5","-15.0","-15.5","-16.0","-16.5","-17.0","-17.5","-18.0","-18.5","-19.0","-19.5","-20.0","-20.5"],"by_depth":{"-0.5":{"resultant":[0.0,0.51,0.61,-0.76,-0.36,-0.72,0.58,0.45,1.3,1.22,1.71,1.6,1.51],"r":[0.0,0.51,0.61,0.76,0.36,0.72,0.58,0.45,1.3,1.22,1.71,1.6,1.51],"theta":[244.0,255.31,324.54,357.2,7.69,30.31,303.04,307.43,276.47,278.99,237.29,247.58,251.59],"delta":[null,0.51,0.64,0.41,0.41,0.41,0.91,0.14,0.95,0.1,1.14,0.32,0.14],"sigma":[null,255.31,12.66,49.96,168.04,49.96,250.34,109.0,262.43,64.0,191.87,352.43,19.0],"nu":[0.0,1.27,1.37,0.88,0.88,0.88,1.94,0.3,2.03,0.21,2.44,0.68,0.14],"nu_prev":[null,0.0,1.27,1.37,0.88,0.88,0.88,1.94,0.3,2.03,0.21,2.44,0.68]},"-1.0":{"resultant":[0.0,0.32,0.3,0.3,0.14,-0.28,0.54,0.54,1.17,1.17,0.95,0.86,0.92],"r":[0.0,0.32,0.3,0.3,0.14,0.28,0.54,0.54,1.17,1.17,0.95,0.86,0.92],"theta":[244.0,225.57,334.0,334.0,289.0,19.0,265.8,265.8,263.98,263.98,262.43,279.54,284.6],"delta":[null,0.32,0.5,0.0,0.22,0.32,0.7,0.0,0.63,0.0,0.22,0.28,0.1],"sigma":[null,225.57,10.87,0.0,180.57,45.57,244.0,0.0,262.43,0.0,90.57,19.0,334.0],"nu":[0.0,0.79,1.07,0.0,0.48,0.68,1.5,0.0,1.36,0.0,0.48,0.61,0.1],"nu_prev":[null,0.0,0.79,1.07,0.0,0.48,0.68,1.5,0.0,1.36,0.0,0.48,0.61]},"-1.5":{"resultant":[0.0,0.22,0.0,0.32,0.3,0.2,0.7,0.71,1.12,1.14,0.92,0.67,0.76],"r":[0.0,0.22,0.0,0.32,0.3,0.2,0.7,0.71,1.12,1.14,0.92,0.67,0.76],"theta":[244.0,217.43,244.0,262.43,244.0,244.0,244.0,252.13,254.3,259.26,256.53,270.57,267.2],"delta":[null,0.22,0.22,0.32,0.1,0.1,0.5,0.1,0.41,0.1,0.22,0.32,0.1],"sigma":[null,217.43,37.43,262.43,154.0,64.0,244.0,334.0,258.04,334.0,90.57,45.57,244.0],"nu":[0.0,0.56,0.48,0.68,0.21,0.21,1.07,0.21,0.88,0.21,0.48,0.68,0.1],"nu_prev":[null,0.0,0.56,0.48,0.68,0.21,0.21,1.07,0.21,0.88,0.21,0.48,0.68]},"-2.0":{"resultant":[0.0,0.14,-0.22,0.45,0.41,0.41,0.91,0.8,1.1,1.1,0.9,0.63,0.71],"r":[0.0,0.14,0.22,0.45,0.41,0.41,0.91,0.8,1.1,1.1,0.9,0.63,0.71],"theta":[244.0,199.0,127.43,217.43,229.96,229.96,237.66,244.0,244.0,249.19,244.0,262.43,252.13],"delta":[null,0.14,0.22,0.5,0.1,0.0,0.5,0.14,0.3,0.1,0.22,0.36,0.14],"sigma":[null,199.0,90.57,244.0,334.0,0.0,244.0,19.0,244.0,334.0,90.57,30.31,199.0],"nu":[0.0,0.35,0.48,1.07,0.21,0.0,1.07,0.3,0.64,0.21,0.48,0.77,0.14],"nu_prev":[null,0.0,0.35,0.48,1.07,0.21,0.0,1.07,0.3,0.64,0.21,0.48,0.77]},"-2.5":{"resultant":[0.0,0.14,0.2,0.36,0.36,0.45,0.82,0.71,0.91,0.9,0.8,0.61,0.71],"r":[0.0,0.14,0.2,0.36,0.36,0.45,0.82,0.71,0.91,0.9,0.8,0.61,0.71],"theta":[244.0,199.0,154.0,210.31,210.31,217.43,229.96,235.87,237.66,244.0,244.0,253.46,252.13],"delta":[null,0.14,0.14,0.3,0.0,0.1,0.4,0.14,0.2,0.1,0.1,0.22,0.1],"sigma":[null,199.0,109.0,244.0,0.0,244.0,244.0,19.0,244.0,334.0,64.0,37.43,244.0],"nu":[0.0,0.35,0.3,0.64,0.0,0.21,0.86,0.3,0.43,0.21,0.21,0.48,0.1],"nu_prev":[null,0.0,0.35,0.3,0.64,0.0,0.21,0.86,0.3,0.43,0.21,0.21,0.48]},"-3.0":{"resultant":[0.0,0.14,0.2,0.36,0.36,0.36,0.73,0.63,0.82,0.71,0.6,0.51,0.6],"r":[0.0,0.14,0.2,0.36,0.36,0.36,0.73,0.63,0.82,0.71,0.6,0.51,0.6],"theta":[244.0,199.0,154.0,210.31,210.31,210.31,228.05,225.57,229.96,235.87,244.0,255.31,244.0],"delta":[null,0.14,0.14,0.3,0.0,0.0,0.4,0.1,0.2,0.14,0.14,0.14,0.14],"sigma":[null,199.0,109.0,244.0,0.0,0.0,244.0,64.0,244.0,19.0,19.0,19.0,199.0],"nu":[0.0,0.35,0.3,0.64,0.0,0.0,0.86,0.21,0.43,0.3,0.3,0.3,0.14],"nu_prev":[null,0.0,0.35,0.3,0.64,0.0,0.0,0.86,0.21,0.43,0.3,0.3,0.3]},"-3.5":{"resultant":[0.0,0.22,0.2,0.36,0.36,0.45,0.73,0.63,0.82,0.71,0.6,0.51,0.61],"r":[0.0,0.22,0.2,0.36,0.36,0.45,0.73,0.63,0.82,0.71,0.6,0.51,0.61],"theta":[244.0,180.57,154.0,210.31,210.31,217.43,228.05,225.57,229.96,235.87,244.0,255.31,253.46],"delta":[null,0.22,0.1,0.3,0.0,0.1,0.3,0.1,0.2,0.14,0.14,0.14,0.1],"sigma":[null,180.57,64.0,244.0,0.0,244.0,244.0,64.0,244.0,19.0,19.0,19.0,244.0],"nu":[0.0,0.56,0.21,0.64,0.0,0.21,0.64,0.21,0.43,0.3,0.3,0.3,0.1],"nu_prev":[null,0.0,0.56,0.21,0.64,0.0,0.21,0.64,0.21,0.43,0.3,0.3,0.3]},"-4.0":{"resultant":[0.0,0.2,0.2,0.28,0.28,0.36,0.63,0.54,0.73,0.61,0.6,0.51,0.51],"r":[0.0,0.2,0.2,0.28,0.28,0.36,0.63,0.54,0.73,0.61,0.6,0.51,0.51],"theta":[244.0,154.0,154.0,199.0,199.0,210.31,225.57,222.2,228.05,234.54,244.0,255.31,255.31],"delta":[null,0.2,0.0,0.2,0.0,0.1,0.3,0.1,0.2,0.14,0.1,0.14,0.0],"sigma":[null,154.0,0.0,244.0,0.0,244.0,244.0,64.0,244.0,19.0,334.0,19.0,0.0],"nu":[0.0,0.5,0.0,0.43,0.0,0.21,0.64,0.21,0.43,0.3,0.21,0.3,0.0],"nu_prev":[null,0.0,0.5,0.0,0.43,0.0,0.21,0.64,0.21,0.43,0.3,0.21,0.3]},"-4.5":{"resultant":[0.0,0.2,0.3,0.28,0.28,0.36,0.63,0.54,0.67,0.54,0.51,0.4,0.4],"r":[0.0,0.2,0.3,0.28,0.28,0.36,0.63,0.54,0.67,0.54,0.51,0.4,0.4],"theta":[244.0,154.0,154.0,199.0,199.0,210.31,225.57,222.2,217.43,222.2,232.69,244.0,244.0],"delta":[null,0.2,0.1,0.22,0.0,0.1,0.3,0.1,0.14,0.14,0.1,0.14,0.0],"sigma":[null,154.0,154.0,270.57,0.0,244.0,244.0,64.0,199.0,19.0,334.0,19.0,0.0],"nu":[0.0,0.5,0.21,0.48,0.0,0.21,0.64,0.21,0.3,0.3,0.21,0.3,0.0],"nu_prev":[null,0.0,0.5,0.21,0.48,0.0,0.21,0.64,0.21,0.3,0.3,0.21,0.3]},"-5.0":{"resultant":[0.0,0.2,0.3,0.36,0.36,0.36,0.54,0.58,0.58,0.54,0.51,0.4,0.4],"r":[0.0,0.2,0.3,0.36,0.36,0.36,0.54,0.58,0.58,0.54,0.51,0.4,0.4],"theta":[244.0,154.0,154.0,187.69,187.69,210.31,222.2,213.04,213.04,222.2,232.69,244.0,244.0],"delta":[null,0.2,0.1,0.2,0.0,0.14,0.2,0.1,0.0,0.1,0.1,0.14,0.0],"sigma":[null,154.0,154.0,244.0,0.0,289.0,244.0,154.0,0.0,334.0,334.0,19.0,0.0],"nu":[0.0,0.5,0.21,0.43,0.0,0.3,0.43,0.21,0.0,0.21,0.21,0.3,0.0],"nu_prev":[null,0.0,0.5,0.21,0.43,0.0,0.3,0.43,0.21,0.0,0.21,0.21,0.3]},"-5.5":{"resultant":[0.0,0.2,0.32,0.36,0.36,0.36,0.54,0.58,0.58,0.45,0.41,0.4,0.3],"r":[0.0,0.2,0.32,0.36,0.36,0.36,0.54,0.58,0.58,0.45,0.41,0.4,0.3],"theta":[244.0,154.0,172.43,187.69,187.69,210.31,222.2,213.04,213.04,217.43,229.96,244.0,244.0],"delta":[null,0.2,0.14,0.1,0.0,0.14,0.2,0.1,0.0,0.14,0.1,0.1,0.1],"sigma":[null,154.0,199.0,244.0,0.0,289.0,244.0,154.0,0.0,19.0,334.0,334.0,64.0],"nu":[0.0,0.5,0.3,0.21,0.0,0.3,0.43,0.21,0.0,0.3,0.21,0.21,0.1],"nu_prev":[null,0.0,0.5,0.3,0.21,0.0,0.3,0.43,0.21,0.0,0.3,0.21,0.21]},"-6.0":{"resultant":[0.0,0.22,0.32,0.36,0.36,0.5,0.58,0.67,0.58,0.45,0.45,0.41,0.32],"r":[0.0,0.22,0.32,0.36,0.36,0.5,0.58,0.67,0.58,0.45,0.45,0.41,0.32],"theta":[244.0,180.57,172.43,187.69,187.69,207.13,213.04,217.43,213.04,217.43,217.43,229.96,225.57],"delta":[null,0.22,0.1,0.1,0.0,0.2,0.1,0.1,0.1,0.14,0.0,0.1,0.1],"sigma":[null,180.57,154.0,244.0,0.0,244.0,244.0,244.0,64.0,19.0,0.0,334.0,64.0],"nu":[0.0,0.56,0.21,0.21,0.0,0.43,0.21,0.21,0.21,0.3,0.0,0.21,0.1],"nu_prev":[null,0.0,0.56,0.21,0.21,0.0,0.43,0.21,0.21,0.21,0.3,0.0,0.21]},"-6.5":{"resultant":[0.0,0.2,0.32,0.32,0.36,0.36,0.45,0.58,0.42,0.36,0.36,0.3,0.2],"r":[0.0,0.2,0.32,0.32,0.36,0.36,0.45,0.58,0.42,0.36,0.36,0.3,0.2],"theta":[244.0,154.0,172.43,172.43,187.69,210.31,217.43,213.04,199.0,210.31,210.31,244.0,244.0],"delta":[null,0.2,0.14,0.0,0.1,0.14,0.1,0.14,0.2,0.1,0.0,0.2,0.1],"sigma":[null,154.0,199.0,0.0,244.0,289.0,244.0,199.0,64.0,334.0,0.0,334.0,64.0],"nu":[0.0,0.5,0.3,0.0,0.21,0.3,0.21,0.3,0.43,0.21,0.0,0.43,0.1],"nu_prev":[null,0.0,0.5,0.3,0.0,0.21,0.3,0.21,0.3,0.43,0.21,0.0,0.43]},"-7.0":{"resultant":[0.0,0.22,0.32,0.36,0.36,0.5,0.54,0.67,0.5,0.45,0.45,0.4,0.32],"r":[0.0,0.22,0.32,0.36,0.36,0.5,0.54,0.67,0.5,0.45,0.45,0.4,0.32],"theta":[244.0,180.57,172.43,187.69,187.69,207.13,222.2,217.43,207.13,217.43,217.43,244.0,225.57],"delta":[null,0.22,0.1,0.1,0.0,0.2,0.14,0.14,0.2,0.1,0.0,0.2,0.14],"sigma":[null,180.57,154.0,244.0,0.0,244.0,289.0,199.0,64.0,334.0,0.0,334.0,109.0],"nu":[0.0,0.56,0.21,0.21,0.0,0.43,0.3,0.3,0.43,0.21,0.0,0.43,0.14],"nu_prev":[null,0.0,0.56,0.21,0.21,0.0,0.43,0.3,0.3,0.43,0.21,0.0,0.43]},"-7.5":{"resultant":[0.0,0.28,0.28,0.42,0.36,0.45,0.51,0.63,0.45,0.45,0.51,0.4,0.32],"r":[0.0,0.28,0.28,0.42,0.36,0.45,0.51,0.63,0.45,0.45,0.51,0.4,0.32],"theta":[244.0,199.0,199.0,199.0,210.31,217.43,232.69,225.57,217.43,217.43,232.69,244.0,225.57],"delta":[null,0.28,0.0,0.14,0.1,0.1,0.14,0.14,0.2,0.0,0.14,0.14,0.14],"sigma":[null,199.0,0.0,199.0,334.0,244.0,289.0,199.0,64.0,0.0,289.0,19.0,109.0],"nu":[0.0,0.71,0.0,0.3,0.21,0.21,0.3,0.3,0.43,0.0,0.3,0.3,0.14],"nu_prev":[null,0.0,0.71,0.0,0.3,0.21,0.21,0.3,0.3,0.43,0.0,0.3,0.3]},"-8.0":{"resultant":[0.0,0.22,0.28,0.28,0.36,0.45,0.51,0.63,0.45,0.41,0.41,0.4,0.32],"r":[0.0,0.22,0.28,0.28,0.36,0.45,0.51,0.63,0.45,0.41,0.41,0.4,0.32],"theta":[244.0,217.43,199.0,199.0,210.31,217.43,232.69,225.57,217.43,229.96,229.96,244.0,225.57],"delta":[null,0.22,0.1,0.0,0.1,0.1,0.14,0.14,0.2,0.1,0.0,0.1,0.14],"sigma":[null,217.43,154.0,0.0,244.0,244.0,289.0,199.0,64.0,334.0,0.0,334.0,109.0],"nu":[0.0,0.56,0.21,0.0,0.21,0.21,0.3,0.3,0.43,0.21,0.0,0.21,0.14],"nu_prev":[null,0.0,0.56,0.21,0.0,0.21,0.21,0.3,0.3,0.43,0.21,0.0,0.21]},"-8.5":{"resultant":[0.0,0.14,0.14,0.14,0.22,0.32,0.3,0.51,0.22,0.32,0.3,0.32,0.1],"r":[0.0,0.14,0.14,0.14,0.22,0.32,0.3,0.51,0.22,0.32,0.3,0.32,0.1],"theta":[244.0,199.0,199.0,199.0,217.43,225.57,244.0,232.69,217.43,225.57,244.0,262.43,244.0],"delta":[null,0.14,0.0,0.0,0.1,0.1,0.1,0.22,0.3,0.1,0.1,0.1,0.22],"sigma":[null,199.0,0.0,0.0,244.0,244.0,334.0,217.43,64.0,244.0,334.0,334.0,90.57],"nu":[0.0,0.35,0.0,0.0,0.21,0.21,0.21,0.48,0.64,0.21,0.21,0.21,0.22],"nu_prev":[null,0.0,0.35,0.0,0.0,0.21,0.21,0.21,0.48,0.64,0.21,0.21,0.21]},"-9.0":{"resultant":[0.0,0.1,0.1,0.1,0.1,0.2,0.22,0.3,0.1,0.2,0.2,0.22,0.1],"r":[0.0,0.1,0.1,0.1,0.1,0.2,0.22,0.3,0.1,0.2,0.2,0.22,0.1],"theta":[244.0,244.0,244.0,244.0,244.0,244.0,270.57,244.0,244.0,244.0,244.0,270.57,334.0],"delta":[null,0.1,0.0,0.0,0.0,0.1,0.1,0.14,0.2,0.1,0.0,0.1,0.2],"sigma":[null,244.0,0.0,0.0,0.0,244.0,334.0,199.0,64.0,244.0,0.0,334.0,64.0],"nu":[0.0,0.25,0.0,0.0,0.0,0.21,0.21,0.3,0.43,0.21,0.0,0.21,0.2],"nu_prev":[null,0.0,0.25,0.0,0.0,0.0,0.21,0.21,0.3,0.43,0.21,0.0,0.21]},"-9.5":{"resultant":[0.0,0.1,0.1,0.1,0.1,0.14,0.28,0.32,0.1,0.14,0.14,0.28,0.2],"r":[0.0,0.1,0.1,0.1,0.1,0.14,0.28,0.32,0.1,0.14,0.14,0.28,0.2],"theta":[244.0,334.0,334.0,334.0,334.0,289.0,289.0,262.43,244.0,289.0,289.0,289.0,334.0],"delta":[null,0.1,0.0,0.0,0.0,0.1,0.14,0.14,0.22,0.1,0.0,0.14,0.2],"sigma":[null,334.0,0.0,0.0,0.0,244.0,289.0,199.0,90.57,334.0,0.0,289.0,64.0],"nu":[0.0,0.25,0.0,0.0,0.0,0.21,0.3,0.3,0.48,0.21,0.0,0.3,0.2],"nu_prev":[null,0.0,0.25,0.0,0.0,0.0,0.21,0.3,0.3,0.48,0.21,0.0,0.3]},"-10.0":{"resultant":[0.0,0.2,0.2,-0.32,0.3,0.32,0.41,0.36,0.2,0.32,0.32,0.41,-0.32],"r":[0.0,0.2,0.2,0.32,0.3,0.32,0.41,0.36,0.2,0.32,0.32,0.41,0.32],"theta":[244.0,334.0,334.0,352.43,334.0,315.57,319.96,300.31,334.0,315.57,315.57,319.96,352.43],"delta":[null,0.2,0.0,0.14,0.1,0.1,0.1,0.14,0.22,0.14,0.0,0.1,0.22],"sigma":[null,334.0,0.0,19.0,244.0,244.0,334.0,199.0,90.57,289.0,0.0,334.0,90.57],"nu":[0.0,0.5,0.0,0.3,0.21,0.21,0.21,0.3,0.48,0.3,0.0,0.21,0.22],"nu_prev":[null,0.0,0.5,0.0,0.3,0.21,0.21,0.21,0.3,0.48,0.3,0.0,0.21]},"-10.5":{"resultant":[0.0,-0.32,-0.41,-0.45,-0.41,0.4,0.5,0.41,-0.41,0.4,0.4,0.5,-0.51],"r":[0.0,0.32,0.41,0.45,0.41,0.4,0.5,0.41,0.41,0.4,0.4,0.5,0.51],"theta":[244.0,352.43,348.04,0.57,348.04,334.0,334.0,319.96,348.04,334.0,334.0,334.0,345.31],"delta":[null,0.32,0.1,0.1,0.1,0.1,0.1,0.14,0.2,0.1,0.0,0.1,0.1],"sigma":[null,352.43,334.0,64.0,244.0,244.0,334.0,199.0,64.0,244.0,0.0,334.0,64.0],"nu":[0.0,0.79,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.0,0.21,0.1],"nu_prev":[null,0.0,0.79,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.0,0.21]},"-11.0":{"resultant":[0.0,-0.32,-0.41,-0.45,-0.41,0.4,0.5,0.41,-0.41,0.4,0.5,0.5,-0.54],"r":[0.0,0.32,0.41,0.45,0.41,0.4,0.5,0.41,0.41,0.4,0.5,0.5,0.54],"theta":[244.0,352.43,348.04,0.57,348.04,334.0,334.0,319.96,348.04,334.0,334.0,334.0,355.8],"delta":[null,0.32,0.1,0.1,0.1,0.1,0.1,0.14,0.2,0.1,0.1,0.0,0.2],"sigma":[null,352.43,334.0,64.0,244.0,244.0,334.0,199.0,64.0,244.0,334.0,0.0,64.0],"nu":[0.0,0.79,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.0,0.2],"nu_prev":[null,0.0,0.79,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.0]},"-11.5":{"resultant":[0.0,-0.22,-0.32,-0.36,-0.32,0.3,0.5,0.41,-0.32,0.4,0.4,0.4,-0.41],"r":[0.0,0.22,0.32,0.36,0.32,0.3,0.5,0.41,0.32,0.4,0.4,0.4,0.41],"theta":[244.0,0.57,352.43,7.69,352.43,334.0,334.0,319.96,352.43,334.0,334.0,334.0,348.04],"delta":[null,0.22,0.1,0.1,0.1,0.1,0.2,0.14,0.22,0.14,0.0,0.0,0.1],"sigma":[null,0.57,334.0,64.0,244.0,244.0,334.0,199.0,90.57,289.0,0.0,0.0,64.0],"nu":[0.0,0.56,0.21,0.21,0.21,0.21,0.43,0.3,0.48,0.3,0.0,0.0,0.1],"nu_prev":[null,0.0,0.56,0.21,0.21,0.21,0.21,0.43,0.3,0.48,0.3,0.0,0.0]},"-12.0":{"resultant":[0.0,-0.22,0.3,-0.36,-0.32,0.3,0.4,0.32,-0.32,0.3,0.4,0.4,-0.45],"r":[0.0,0.22,0.3,0.36,0.32,0.3,0.4,0.32,0.32,0.3,0.4,0.4,0.45],"theta":[244.0,0.57,334.0,7.69,352.43,334.0,334.0,315.57,352.43,334.0,334.0,334.0,0.57],"delta":[null,0.22,0.14,0.2,0.1,0.1,0.1,0.14,0.2,0.1,0.1,0.0,0.2],"sigma":[null,0.57,289.0,64.0,244.0,244.0,334.0,199.0,64.0,244.0,334.0,0.0,64.0],"nu":[0.0,0.56,0.3,0.43,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.0,0.2],"nu_prev":[null,0.0,0.56,0.3,0.43,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.0]},"-12.5":{"resultant":[0.0,-0.22,0.3,-0.36,-0.32,0.3,0.4,0.32,-0.32,0.3,-0.41,0.4,-0.45],"r":[0.0,0.22,0.3,0.36,0.32,0.3,0.4,0.32,0.32,0.3,0.41,0.4,0.45],"theta":[244.0,0.57,334.0,7.69,352.43,334.0,334.0,315.57,352.43,334.0,348.04,334.0,0.57],"delta":[null,0.22,0.14,0.2,0.1,0.1,0.1,0.14,0.2,0.1,0.14,0.1,0.2],"sigma":[null,0.57,289.0,64.0,244.0,244.0,334.0,199.0,64.0,244.0,19.0,244.0,64.0],"nu":[0.0,0.56,0.3,0.43,0.21,0.21,0.21,0.3,0.43,0.21,0.3,0.21,0.2],"nu_prev":[null,0.0,0.56,0.3,0.43,0.21,0.21,0.21,0.3,0.43,0.21,0.3,0.21]},"-13.0":{"resultant":[0.0,-0.22,0.3,-0.32,-0.32,0.32,0.4,0.36,0.3,0.3,0.3,0.41,-0.41],"r":[0.0,0.22,0.3,0.32,0.32,0.32,0.4,0.36,0.3,0.3,0.3,0.41,0.41],"theta":[244.0,0.57,334.0,352.43,352.43,315.57,334.0,300.31,334.0,334.0,334.0,319.96,348.04],"delta":[null,0.22,0.14,0.1,0.0,0.2,0.14,0.22,0.2,0.0,0.0,0.14,0.2],"sigma":[null,0.57,289.0,64.0,0.0,244.0,19.0,217.43,64.0,0.0,0.0,289.0,64.0],"nu":[0.0,0.56,0.3,0.21,0.0,0.43,0.3,0.48,0.43,0.0,0.0,0.3,0.2],"nu_prev":[null,0.0,0.56,0.3,0.21,0.0,0.43,0.3,0.48,0.43,0.0,0.0,0.3]},"-13.5":{"resultant":[0.0,0.2,0.3,-0.32,0.3,0.32,0.41,0.36,0.3,0.32,0.3,0.41,-0.32],"r":[0.0,0.2,0.3,0.32,0.3,0.32,0.41,0.36,0.3,0.32,0.3,0.41,0.32],"theta":[244.0,334.0,334.0,352.43,334.0,315.57,319.96,300.31,334.0,315.57,334.0,319.96,352.43],"delta":[null,0.2,0.1,0.1,0.1,0.1,0.1,0.14,0.2,0.1,0.1,0.14,0.22],"sigma":[null,334.0,334.0,64.0,244.0,244.0,334.0,199.0,64.0,244.0,64.0,289.0,90.57],"nu":[0.0,0.5,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.3,0.22],"nu_prev":[null,0.0,0.5,0.21,0.21,0.21,0.21,0.21,0.3,0.43,0.21,0.21,0.3]},"-14.0":{"resultant":[0.0,0.2,0.22,0.2,0.3,0.22,0.41,0.36,0.2,0.22,0.32,0.32,-0.32],"r":[0.0,0.2,0.22,0.2,0.3,0.22,0.41,0.36,0.2,0.22,0.32,0.32,0.32],"theta":[244.0,334.0,307.43,334.0,334.0,307.43,319.96,300.31,334.0,307.43,315.57,315.57,352.43],"delta":[null,0.2,0.1,0.1,0.1,0.14,0.2,0.14,0.22,0.1,0.1,0.0,0.2],"sigma":[null,334.0,244.0,64.0,334.0,199.0,334.0,199.0,90.57,244.0,334.0,0.0,64.0],"nu":[0.0,0.5,0.21,0.21,0.21,0.3,0.43,0.3,0.48,0.21,0.21,0.0,0.2],"nu_prev":[null,0.0,0.5,0.21,0.21,0.21,0.3,0.43,0.3,0.48,0.21,0.21,0.0]},"-14.5":{"resultant":[0.0,0.1,0.28,0.22,0.22,0.28,0.32,0.36,0.2,0.28,0.22,0.28,0.2],"r":[0.0,0.1,0.28,0.22,0.22,0.28,0.32,0.36,0.2,0.28,0.22,0.28,0.2],"theta":[244.0,334.0,289.0,307.43,307.43,289.0,315.57,277.69,334.0,289.0,307.43,289.0,334.0],"delta":[null,0.1,0.22,0.1,0.0,0.1,0.14,0.22,0.3,0.2,0.1,0.1,0.2],"sigma":[null,334.0,270.57,64.0,0.0,244.0,19.0,217.43,64.0,244.0,64.0,244.0,64.0],"nu":[0.0,0.25,0.48,0.21,0.0,0.21,0.3,0.48,0.64,0.43,0.21,0.21,0.2],"nu_prev":[null,0.0,0.25,0.48,0.21,0.0,0.21,0.3,0.48,0.64,0.43,0.21,0.21]},"-15.0":{"resultant":[0.0,0.1,0.22,0.22,0.28,0.22,0.32,0.36,0.1,0.28,0.28,0.28,0.2],"r":[0.0,0.1,0.22,0.22,0.28,0.22,0.32,0.36,0.1,0.28,0.28,0.28,0.2],"theta":[244.0,334.0,270.57,307.43,289.0,270.57,315.57,277.69,334.0,289.0,289.0,289.0,334.0],"delta":[null,0.1,0.2,0.14,0.1,0.1,0.22,0.22,0.32,0.22,0.0,0.0,0.2],"sigma":[null,334.0,244.0,19.0,244.0,154.0,0.57,217.43,82.43,270.57,0.0,0.0,64.0],"nu":[0.0,0.25,0.43,0.3,0.21,0.21,0.48,0.48,0.68,0.48,0.0,0.0,0.2],"nu_prev":[null,0.0,0.25,0.43,0.3,0.21,0.21,0.48,0.48,0.68,0.48,0.0,0.0]},"-15.5":{"resultant":[0.0,0.1,0.22,0.22,0.22,0.22,0.28,0.32,0.1,0.32,0.22,0.22,0.1],"r":[0.0,0.1,0.22,0.22,0.22,0.22,0.28,0.32,0.1,0.32,0.22,0.22,0.1],"theta":[244.0,334.0,270.57,270.57,270.57,270.57,289.0,262.43,334.0,262.43,270.57,270.57,334.0],"delta":[null,0.1,0.2,0.0,0.0,0.0,0.1,0.14,0.3,0.3,0.1,0.0,0.2],"sigma":[null,334.0,244.0,0.0,0.0,0.0,334.0,199.0,64.0,244.0,64.0,0.0,64.0],"nu":[0.0,0.25,0.43,0.0,0.0,0.0,0.21,0.3,0.64,0.64,0.21,0.0,0.2],"nu_prev":[null,0.0,0.25,0.43,0.0,0.0,0.0,0.21,0.3,0.64,0.64,0.21,0.0]},"-16.0":{"resultant":[0.0,0.14,0.28,0.28,0.28,0.28,0.14,0.28,0.22,0.28,0.28,0.28,0.22],"r":[0.0,0.14,0.28,0.28,0.28,0.28,0.14,0.28,0.22,0.28,0.28,0.28,0.22],"theta":[244.0,289.0,199.0,199.0,199.0,199.0,199.0,199.0,180.57,199.0,199.0,199.0,180.57],"delta":[null,0.14,0.32,0.0,0.0,0.0,0.14,0.14,0.1,0.1,0.0,0.0,0.1],"sigma":[null,289.0,172.43,0.0,0.0,0.0,19.0,199.0,64.0,244.0,0.0,0.0,64.0],"nu":[0.0,0.35,0.68,0.0,0.0,0.0,0.3,0.3,0.21,0.21,0.0,0.0,0.1],"nu_prev":[null,0.0,0.35,0.68,0.0,0.0,0.0,0.3,0.3,0.21,0.21,0.0,0.0]},"-16.5":{"resultant":[0.0,0.14,-0.36,-0.42,-0.42,-0.42,-0.5,-0.42,-0.5,-0.36,-0.42,-0.42,-0.5],"r":[0.0,0.14,0.36,0.42,0.42,0.42,0.5,0.42,0.5,0.36,0.42,0.42,0.5],"theta":[244.0,289.0,30.31,19.0,19.0,19.0,27.13,19.0,27.13,7.69,19.0,19.0,27.13],"delta":[null,0.14,0.41,0.1,0.0,0.0,0.1,0.1,0.1,0.2,0.1,0.0,0.1],"sigma":[null,289.0,49.96,334.0,0.0,0.0,64.0,244.0,64.0,244.0,64.0,0.0,64.0],"nu":[0.0,0.35,0.88,0.21,0.0,0.0,0.21,0.21,0.21,0.43,0.21,0.0,0.1],"nu_prev":[null,0.0,0.35,0.88,0.21,0.0,0.0,0.21,0.21,0.21,0.43,0.21,0.0]},"-17.0":{"resultant":[0.0,0.14,0.3,-0.32,-0.32,-0.32,-0.41,-0.32,-0.36,0.3,-0.41,-0.41,-0.45],"r":[0.0,0.14,0.3,0.32,0.32,0.32,0.41,0.32,0.36,0.3,0.41,0.41,0.45],"theta":[244.0,289.0,334.0,352.43,352.43,352.43,348.04,352.43,7.69,334.0,348.04,348.04,0.57],"delta":[null,0.14,0.22,0.1,0.0,0.0,0.1,0.1,0.1,0.2,0.14,0.0,0.1],"sigma":[null,289.0,0.57,64.0,0.0,0.0,334.0,154.0,64.0,244.0,19.0,0.0,64.0],"nu":[0.0,0.35,0.48,0.21,0.0,0.0,0.21,0.21,0.21,0.43,0.3,0.0,0.1],"nu_prev":[null,0.0,0.35,0.48,0.21,0.0,0.0,0.21,0.21,0.21,0.43,0.3,0.0]},"-17.5":{"resultant":[0.0,0.14,0.22,0.2,0.22,0.2,0.3,0.2,0.2,0.22,0.32,0.2,0.3],"r":[0.0,0.14,0.22,0.2,0.22,0.2,0.3,0.2,0.2,0.22,0.32,0.2,0.3],"theta":[244.0,289.0,307.43,334.0,307.43,334.0,334.0,334.0,334.0,307.43,315.57,334.0,334.0],"delta":[null,0.14,0.1,0.1,0.1,0.1,0.1,0.1,0.0,0.1,0.1,0.14,0.1],"sigma":[null,289.0,334.0,64.0,244.0,64.0,334.0,154.0,0.0,244.0,334.0,109.0,334.0],"nu":[0.0,0.35,0.21,0.21,0.21,0.21,0.21,0.21,0.0,0.21,0.21,0.3,0.1],"nu_prev":[null,0.0,0.35,0.21,0.21,0.21,0.21,0.21,0.21,0.0,0.21,0.21,0.3]},"-18.0":{"resultant":[0.0,0.14,0.2,0.2,0.2,0.3,0.3,0.2,0.3,0.22,0.2,0.3,0.3],"r":[0.0,0.14,0.2,0.2,0.2,0.3,0.3,0.2,0.3,0.22,0.2,0.3,0.3],"theta":[244.0,289.0,334.0,334.0,334.0,334.0,334.0,334.0,334.0,307.43,334.0,334.0,334.0],"delta":[null,0.14,0.14,0.0,0.0,0.1,0.0,0.1,0.1,0.14,0.1,0.1,0.0],"sigma":[null,289.0,19.0,0.0,0.0,334.0,0.0,154.0,334.0,199.0,64.0,334.0,0.0],"nu":[0.0,0.35,0.3,0.0,0.0,0.21,0.0,0.21,0.21,0.3,0.21,0.21,0.0],"nu_prev":[null,0.0,0.35,0.3,0.0,0.0,0.21,0.0,0.21,0.21,0.3,0.21,0.21]},"-18.5":{"resultant":[0.0,0.0,0.32,0.32,0.32,0.32,0.4,0.3,0.32,0.32,0.32,0.32,0.41],"r":[0.0,0.0,0.32,0.32,0.32,0.32,0.4,0.3,0.32,0.32,0.32,0.32,0.41],"theta":[244.0,244.0,315.57,315.57,315.57,315.57,334.0,334.0,315.57,315.57,315.57,315.57,319.96],"delta":[null,0.0,0.32,0.0,0.0,0.0,0.14,0.1,0.1,0.0,0.0,0.0,0.1],"sigma":[null,0.0,315.57,0.0,0.0,0.0,19.0,154.0,244.0,0.0,0.0,0.0,334.0],"nu":[0.0,0.0,0.68,0.0,0.0,0.0,0.3,0.21,0.21,0.0,0.0,0.0,0.1],"nu_prev":[null,0.0,0.0,0.68,0.0,0.0,0.0,0.3,0.21,0.21,0.0,0.0,0.0]},"-19.0":{"resultant":[0.0,0.0,0.1,0.0,0.0,0.0,0.1,0.0,0.0,0.1,0.0,0.0,0.1],"r":[0.0,0.0,0.1,0.0,0.0,0.0,0.1,0.0,0.0,0.1,0.0,0.0,0.1],"theta":[244.0,244.0,244.0,244.0,244.0,244.0,334.0,244.0,244.0,244.0,244.0,244.0,334.0],"delta":[null,0.0,0.1,0.1,0.0,0.0,0.1,0.1,0.0,0.1,0.1,0.0,0.1],"sigma":[null,0.0,244.0,64.0,0.0,0.0,334.0,154.0,0.0,244.0,64.0,0.0,334.0],"nu":[0.0,0.0,0.21,0.21,0.0,0.0,0.21,0.21,0.0,0.21,0.21,0.0,0.1],"nu_prev":[null,0.0,0.0,0.21,0.21,0.0,0.0,0.21,0.21,0.0,0.21,0.21,0.0]},"-19.5":{"resultant":[0.0,0.0,0.32,0.32,0.32,0.41,0.41,0.41,0.41,0.45,0.41,0.41,0.41],"r":[0.0,0.0,0.32,0.32,0.32,0.41,0.41,0.41,0.41,0.45,0.41,0.41,0.41],"theta":[244.0,244.0,315.57,315.57,315.57,319.96,319.96,319.96,319.96,307.43,319.96,319.96,319.96],"delta":[null,0.0,0.32,0.0,0.0,0.1,0.0,0.0,0.0,0.1,0.1,0.0,0.0],"sigma":[null,0.0,315.57,0.0,0.0,334.0,0.0,0.0,0.0,244.0,64.0,0.0,0.0],"nu":[0.0,0.0,0.68,0.0,0.0,0.21,0.0,0.0,0.0,0.21,0.21,0.0,0.0],"nu_prev":[null,0.0,0.0,0.68,0.0,0.0,0.21,0.0,0.0,0.0,0.21,0.21,0.0]},"-20.0":{"resultant":[0.0,0.0,-0.61,-0.61,-0.61,0.7,-0.71,-0.61,0.7,0.7,0.7,0.7,0.7],"r":[0.0,0.0,0.61,0.61,0.61,0.7,0.71,0.61,0.7,0.7,0.7,0.7,0.7],"theta":[244.0,244.0,343.46,343.46,343.46,334.0,342.13,343.46,334.0,334.0,334.0,334.0,334.0],"delta":[null,0.0,0.61,0.0,0.0,0.14,0.1,0.1,0.14,0.0,0.0,0.0,0.0],"sigma":[null,0.0,343.46,0.0,0.0,289.0,64.0,154.0,289.0,0.0,0.0,0.0,0.0],"nu":[0.0,0.0,1.3,0.0,0.0,0.3,0.21,0.21,0.3,0.0,0.0,0.0,0.0],"nu_prev":[null,0.0,0.0,1.3,0.0,0.0,0.3,0.21,0.21,0.3,0.0,0.0,0.0]},"-20.5":{"resultant":[0.0,0.0,0.45,0.41,0.41,0.45,0.41,0.41,0.45,0.41,0.41,0.41,0.41],"r":[0.0,0.0,0.45,0.41,0.41,0.45,0.41,0.41,0.45,0.41,0.41,0.41,0.41],"theta":[244.0,244.0,307.43,319.96,319.96,307.43,319.96,319.96,307.43,319.96,319.96,319.96,319.96],"delta":[null,0.0,0.45,0.1,0.0,0.1,0.1,0.0,0.1,0.1,0.0,0.0,0.0],"sigma":[null,0.0,307.43,64.0,0.0,244.0,64.0,0.0,244.0,64.0,0.0,0.0,0.0],"nu":[0.0,0.0,0.96,0.21,0.0,0.21,0.21,0.0,0.21,0.21,0.0,0.0,0.0],"nu_prev":[null,0.0,0.0,0.96,0.21,0.0,0.21,0.21,0.0,0.21,0.21,0.0,0.0]}}},"polar_limit_data":{"-0.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-1.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-1.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-2.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-2.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-3.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-3.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-4.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-4.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-5.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-5.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-6.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-6.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-7.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-7.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-8.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-8.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-9.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-9.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-10.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-10.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-11.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-11.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-12.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-12.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-13.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-13.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-14.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-14.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-15.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-15.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-16.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-16.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-17.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-17.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-18.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-18.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-19.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-19.5":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-20.0":[null,null,null,null,null,null,null,null,null,null,null,null,null],"-20.5":[null,null,null,null,null,null,null,null,null,null,null,null,null]},"polar_trace_indices":{"limits":[26,32,38,44,50]},"polar_trace_slots":[{"history":21,"previous":22,"current":23,"increment_history":24,"increment":25,"limit":26},{"history":27,"previous":28,"current":29,"increment_history":30,"increment":31,"limit":32},{"history":33,"previous":34,"current":35,"increment_history":36,"increment":37,"limit":38},{"history":39,"previous":40,"current":41,"increment_history":42,"increment":43,"limit":44},{"history":45,"previous":46,"current":47,"increment_history":48,"increment":49,"limit":50}],"depth_selection_colors":{"-0.5":"#d62728","-1.0":"#1f77b4","-1.5":"#2ca02c","-2.0":"#ff7f0e","-2.5":"#9467bd","-3.0":"#8c564b","-3.5":"hsl(105.0, 65%, 45%)","-4.0":"hsl(242.6, 65%, 45%)","-4.5":"hsl(20.1, 65%, 45%)","-5.0":"hsl(157.6, 65%, 45%)","-5.5":"hsl(295.1, 65%, 45%)","-6.0":"hsl(72.6, 65%, 45%)","-6.5":"hsl(210.1, 65%, 45%)","-7.0":"hsl(347.6, 65%, 45%)","-7.5":"hsl(125.1, 65%, 45%)","-8.0":"hsl(262.6, 65%, 45%)","-8.5":"hsl(40.1, 65%, 45%)","-9.0":"hsl(177.6, 65%, 45%)","-9.5":"hsl(315.1, 65%, 45%)","-10.0":"hsl(92.7, 65%, 45%)","-10.5":"hsl(230.2, 65%, 45%)","-11.0":"hsl(7.7, 65%, 45%)","-11.5":"hsl(145.2, 65%, 45%)","-12.0":"hsl(282.7, 65%, 45%)","-12.5":"hsl(60.2, 65%, 45%)","-13.0":"hsl(197.7, 65%, 45%)","-13.5":"hsl(335.2, 65%, 45%)","-14.0":"hsl(112.7, 65%, 45%)","-14.5":"hsl(250.2, 65%, 45%)","-15.0":"hsl(27.7, 65%, 45%)","-15.5":"hsl(165.2, 65%, 45%)","-16.0":"hsl(302.7, 65%, 45%)","-16.5":"hsl(80.3, 65%, 45%)","-17.0":"hsl(217.8, 65%, 45%)","-17.5":"hsl(355.3, 65%, 45%)","-18.0":"hsl(132.8, 65%, 45%)","-18.5":"hsl(270.3, 65%, 45%)","-19.0":"hsl(47.8, 65%, 45%)","-19.5":"hsl(185.3, 65%, 45%)","-20.0":"hsl(322.8, 65%, 45%)","-20.5":"hsl(100.3, 65%, 45%)"},"polar_max_scale":1.7973104907054873,"selected_profile_trace_index":20,"initial_selected_depth":"-0.5","initial_selected_depths":["-0.5"],"initial_date_index":12,"max_selected_depths":5},"width":1500,"height":900,"hovermode":"x","hoversubplots":"axis","updatemenus":[{"buttons":[{"args":[["2026-05-13T00:00:00"],{"mode":"immediate","frame":{"duration":0,"redraw":true},"transition":{"duration":0}}],"label":"\u23ee","method":"animate"},{"args":[null,{"fromcurrent":true,"frame":{"duration":500,"redraw":true},"transition":{"duration":0}}],"label":"\u25b6","method":"animate"},{"args":[[null],{"mode":"immediate","frame":{"duration":0,"redraw":false},"transition":{"duration":0}}],"label":"\u23f8","method":"animate"},{"args":[["2026-11-11T00:00:00"],{"mode":"immediate","frame":{"duration":0,"redraw":true},"transition":{"duration":0}}],"label":"\u23ed","method":"animate"},{"args":[{"visible":false,"showlegend":false},[14,15,16,17,18]],"label":"Clear depths","method":"restyle"}],"direction":"right","font":{"size":11},"pad":{"b":0,"l":0,"r":3,"t":0},"showactive":false,"type":"buttons","x":0.0,"xanchor":"left","y":-0.1,"yanchor":"middle"}]},                        {"responsive": true}                    ).then(function(){
+                            Plotly.addFrames('plotly_IV-66N', [{"data":[{"customdata":[[-20.5,0.0,0.0,0.0],[-20.0,0.0,0.0,0.0],[-19.5,0.0,0.0,0.0],[-19.0,0.0,0.0,0.0],[-18.5,0.0,0.0,0.0],[-18.0,0.0,0.0,0.0],[-17.5,0.0,0.0,0.0],[-17.0,0.0,0.0,0.0],[-16.5,0.0,0.0,0.0],[-16.0,0.0,0.0,0.0],[-15.5,0.0,0.0,0.0],[-15.0,0.0,0.0,0.0],[-14.5,0.0,0.0,0.0],[-14.0,0.0,0.0,0.0],[-13.5,0.0,0.0,0.0],[-13.0,0.0,0.0,0.0],[-12.5,0.0,0.0,0.0],[-12.0,0.0,0.0,0.0],[-11.5,0.0,0.0,0.0],[-11.0,0.0,0.0,0.0],[-10.5,0.0,0.0,0.0],[-10.0,0.0,0.0,0.0],[-9.5,0.0,0.0,0.0],[-9.0,0.0,0.0,0.0],[-8.5,0.0,0.0,0.0],[-8.0,0.0,0.0,0.0],[-7.5,0.0,0.0,0.0],[-7.0,0.0,0.0,0.0],[-6.5,0.0,0.0,0.0],[-6.0,0.0,0.0,0.0],[-5.5,0.0,0.0,0.0],[-5.0,0.0,0.0,0.0],[-4.5,0.0,0.0,0.0],[-4.0,0.0,0.0,0.0],[-3.5,0.0,0.0,0.0],[-3.0,0.0,0.0,0.0],[-2.5,0.0,0.0,0.0],[-2.0,0.0,0.0,0.0],[-1.5,0.0,0.0,0.0],[-1.0,0.0,0.0,0.0],[-0.5,0.0,0.0,0.0]],"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-05-13T00:00:00","2026-05-13T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 13.05.2026"}},"name":"2026-05-13T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.0,0.0,0.0],[-20.0,0.0,0.0,0.0],[-19.5,0.0,0.0,0.0],[-19.0,0.0,0.0,0.0],[-18.5,0.0,0.0,0.0],[-18.0,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-17.5,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-17.0,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-16.5,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-16.0,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-15.5,0.1,0.1,0.25],[-15.0,0.1,0.1,0.25],[-14.5,0.1,0.1,0.25],[-14.0,0.2,0.2,0.5],[-13.5,0.2,0.2,0.5],[-13.0,-0.223606797749979,-0.223606797749979,-0.5590169943749475],[-12.5,-0.223606797749979,-0.223606797749979,-0.5590169943749475],[-12.0,-0.223606797749979,-0.223606797749979,-0.5590169943749475],[-11.5,-0.223606797749979,-0.223606797749979,-0.5590169943749475],[-11.0,-0.31622776601683794,-0.31622776601683794,-0.7905694150420948],[-10.5,-0.31622776601683794,-0.31622776601683794,-0.7905694150420948],[-10.0,0.2,0.2,0.5],[-9.5,0.1,0.1,0.25],[-9.0,0.1,0.1,0.25],[-8.5,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-8.0,0.223606797749979,0.223606797749979,0.5590169943749475],[-7.5,0.28284271247461906,0.28284271247461906,0.7071067811865476],[-7.0,0.223606797749979,0.223606797749979,0.5590169943749475],[-6.5,0.2,0.2,0.5],[-6.0,0.223606797749979,0.223606797749979,0.5590169943749475],[-5.5,0.2,0.2,0.5],[-5.0,0.2,0.2,0.5],[-4.5,0.2,0.2,0.5],[-4.0,0.2,0.2,0.5],[-3.5,0.223606797749979,0.223606797749979,0.5590169943749475],[-3.0,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-2.5,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-2.0,0.14142135623730953,0.14142135623730953,0.3535533905932738],[-1.5,0.223606797749979,0.223606797749979,0.5590169943749475],[-1.0,0.31622776601683794,0.31622776601683794,0.7905694150420948],[-0.5,0.5099019513592785,0.5099019513592785,1.2747548783981963]],"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAtj\u002f1EYGsI\u002fC2P\u002fURgawj8LY\u002f9RGBrCPwtj\u002f1EYGsI\u002fC2P\u002fURgawj+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZnJP5qZmZmZmck\u002f2u2\u002fxSWfzL\u002fa7b\u002fFJZ\u002fMv9rtv8Uln8y\u002f2u2\u002fxSWfzL8PSUhiEz3Uvw9JSGITPdS\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD+amZmZmZnJP9rtv8Uln8w\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGsI\u002fC2P\u002fURgawj8LY\u002f9RGBrCP9rtv8Uln8w\u002fD0lIYhM91D9fJqjlHVHgPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-05-25T00:00:00","2026-05-25T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 25.05.2026"}},"name":"2026-05-25T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.447213595499958,0.447213595499958,0.9583148474999099],[-20.0,-0.6082762530298219,-0.6082762530298219,-1.3034491136353328],[-19.5,0.31622776601683794,0.31622776601683794,0.6776309271789385],[-19.0,0.1,0.1,0.2142857142857143],[-18.5,0.31622776601683794,0.31622776601683794,0.6776309271789385],[-18.0,0.2,0.14142135623730953,0.30304576336566325],[-17.5,0.223606797749979,0.1,0.2142857142857143],[-17.0,0.3,0.22360679774997896,0.47915742374995496],[-16.5,-0.36055512754639896,-0.4123105625617661,-0.8835226340609273],[-16.0,0.28284271247461906,0.316227766016838,0.6776309271789386],[-15.5,0.223606797749979,0.2,0.4285714285714286],[-15.0,0.223606797749979,0.2,0.4285714285714286],[-14.5,0.28284271247461906,0.223606797749979,0.47915742374995496],[-14.0,0.223606797749979,0.1,0.2142857142857143],[-13.5,0.3,0.09999999999999998,0.21428571428571422],[-13.0,0.3,0.1414213562373095,0.3030457633656632],[-12.5,0.3,0.1414213562373095,0.3030457633656632],[-12.0,0.3,0.1414213562373095,0.3030457633656632],[-11.5,-0.31622776601683794,-0.09999999999999998,-0.21428571428571422],[-11.0,-0.4123105625617661,-0.10000000000000003,-0.21428571428571436],[-10.5,-0.4123105625617661,-0.10000000000000003,-0.21428571428571436],[-10.0,0.2,0.0,0.0],[-9.5,0.1,0.0,0.0],[-9.0,0.1,0.0,0.0],[-8.5,0.14142135623730953,0.0,0.0],[-8.0,0.28284271247461906,0.1,0.2142857142857143],[-7.5,0.28284271247461906,0.0,0.0],[-7.0,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-6.5,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-6.0,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-5.5,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-5.0,0.3,0.09999999999999998,0.21428571428571422],[-4.5,0.3,0.09999999999999998,0.21428571428571422],[-4.0,0.2,0.0,0.0],[-3.5,0.2,-0.1,-0.2142857142857143],[-3.0,0.2,0.14142135623730953,0.30304576336566325],[-2.5,0.2,0.14142135623730953,0.30304576336566325],[-2.0,-0.223606797749979,-0.223606797749979,-0.47915742374995496],[-1.5,0.0,-0.223606797749979,-0.47915742374995496],[-1.0,0.3,-0.5,-1.0714285714285714],[-0.5,0.6082762530298219,0.6403124237432849,1.3720980508784675]],"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fmpmZmZmZuT8PSUhiEz3UP5qZmZmZmck\u002f2u2\u002fxSWfzD8zMzMzMzPTP5DhTdBVE9e\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPzMzMzMzM9M\u002fMzMzMzMz0z8zMzMzMzPTPzMzMzMzM9M\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj8LY\u002f9RGBrSPwtj\u002f1EYGtI\u002fD0lIYhM91D8PSUhiEz3UPw9JSGITPdQ\u002fD0lIYhM91D8zMzMzMzPTPzMzMzMzM9M\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT\u002fa7b\u002fFJZ\u002fMvwAAAAAAAAAAMzMzMzMz0z\u002fHSbbC\u002f3bjPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-06-08T00:00:00","2026-06-08T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 08.06.2026"}},"name":"2026-06-08T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,-0.1,-0.2142857142857143],[-20.0,-0.6082762530298219,0.0,0.0],[-19.5,0.31622776601683794,0.0,0.0],[-19.0,0.0,-0.1,-0.2142857142857143],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.2,0.0,0.0],[-17.5,0.2,-0.1,-0.2142857142857143],[-17.0,-0.31622776601683794,-0.1,-0.2142857142857143],[-16.5,-0.4242640687119285,-0.09999999999999998,-0.21428571428571422],[-16.0,0.28284271247461906,0.0,0.0],[-15.5,0.223606797749979,0.0,0.0],[-15.0,0.223606797749979,0.14142135623730953,0.30304576336566325],[-14.5,0.223606797749979,-0.1,-0.2142857142857143],[-14.0,0.2,-0.1,-0.2142857142857143],[-13.5,-0.31622776601683794,-0.1,-0.2142857142857143],[-13.0,-0.31622776601683794,-0.1,-0.2142857142857143],[-12.5,-0.36055512754639896,-0.2,-0.4285714285714286],[-12.0,-0.36055512754639896,-0.2,-0.4285714285714286],[-11.5,-0.36055512754639896,-0.1,-0.2142857142857143],[-11.0,-0.447213595499958,-0.1,-0.2142857142857143],[-10.5,-0.447213595499958,-0.1,-0.2142857142857143],[-10.0,-0.31622776601683794,-0.1414213562373095,-0.3030457633656632],[-9.5,0.1,0.0,0.0],[-9.0,0.1,0.0,0.0],[-8.5,0.14142135623730953,0.0,0.0],[-8.0,0.28284271247461906,0.0,0.0],[-7.5,0.4242640687119285,0.14142135623730948,0.30304576336566313],[-7.0,0.36055512754639896,0.1,0.2142857142857143],[-6.5,0.31622776601683794,0.0,0.0],[-6.0,0.36055512754639896,0.1,0.2142857142857143],[-5.5,0.36055512754639896,0.1,0.2142857142857143],[-5.0,0.36055512754639896,0.2,0.4285714285714286],[-4.5,0.28284271247461906,-0.22360679774997896,-0.47915742374995496],[-4.0,0.28284271247461906,0.2,0.4285714285714286],[-3.5,0.36055512754639896,0.3,0.6428571428571429],[-3.0,0.36055512754639896,0.3,0.6428571428571429],[-2.5,0.36055512754639896,0.3,0.6428571428571429],[-2.0,0.447213595499958,0.5,1.0714285714285714],[-1.5,0.31622776601683794,0.31622776601683794,0.6776309271789385],[-1.0,0.3,0.0,0.0],[-0.5,-0.7615773105863908,-0.4123105625617661,-0.8835226340609273]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002f2u2\u002fxSWfzD+amZmZmZnJPw9JSGITPdS\u002fD0lIYhM91L+Q4U3QVRPXv5DhTdBVE9e\u002fkOFN0FUT17\u002fa7b\u002fFJZ\u002fcv9rtv8Uln9y\u002fD0lIYhM91L+amZmZmZm5P5qZmZmZmbk\u002fC2P\u002fURgawj8LY\u002f9RGBrSP48U\u002f3okJ9s\u002fkOFN0FUT1z8PSUhiEz3UP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002fC2P\u002fURga0j+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z\u002fa7b\u002fFJZ\u002fcPw9JSGITPdQ\u002fMzMzMzMz0z+MA0th117ovw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-06-22T00:00:00","2026-06-22T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 22.06.2026"}},"name":"2026-06-22T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,-0.6082762530298219,0.0,0.0],[-19.5,0.31622776601683794,0.0,0.0],[-19.0,0.0,0.0,0.0],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.2,0.0,0.0],[-17.5,0.223606797749979,0.1,0.2142857142857143],[-17.0,-0.31622776601683794,0.0,0.0],[-16.5,-0.4242640687119285,0.0,0.0],[-16.0,0.28284271247461906,0.0,0.0],[-15.5,0.223606797749979,0.0,0.0],[-15.0,0.28284271247461906,0.1,0.2142857142857143],[-14.5,0.223606797749979,0.0,0.0],[-14.0,0.3,0.09999999999999998,0.21428571428571422],[-13.5,0.3,0.1,0.2142857142857143],[-13.0,-0.31622776601683794,0.0,0.0],[-12.5,-0.31622776601683794,0.1,0.2142857142857143],[-12.0,-0.31622776601683794,0.1,0.2142857142857143],[-11.5,-0.31622776601683794,0.1,0.2142857142857143],[-11.0,-0.4123105625617661,0.1,0.2142857142857143],[-10.5,-0.4123105625617661,0.1,0.2142857142857143],[-10.0,0.3,0.1,0.2142857142857143],[-9.5,0.1,0.0,0.0],[-9.0,0.1,0.0,0.0],[-8.5,0.223606797749979,0.1,0.2142857142857143],[-8.0,0.36055512754639896,0.09999999999999998,0.21428571428571422],[-7.5,0.36055512754639896,-0.09999999999999998,-0.21428571428571422],[-7.0,0.36055512754639896,0.0,0.0],[-6.5,0.36055512754639896,0.1,0.2142857142857143],[-6.0,0.36055512754639896,0.0,0.0],[-5.5,0.36055512754639896,0.0,0.0],[-5.0,0.36055512754639896,0.0,0.0],[-4.5,0.28284271247461906,0.0,0.0],[-4.0,0.28284271247461906,0.0,0.0],[-3.5,0.36055512754639896,0.0,0.0],[-3.0,0.36055512754639896,0.0,0.0],[-2.5,0.36055512754639896,0.0,0.0],[-2.0,0.4123105625617661,-0.1,-0.2142857142857143],[-1.5,0.3,-0.1,-0.2142857142857143],[-1.0,0.14142135623730953,-0.22360679774997896,-0.47915742374995496],[-0.5,-0.36055512754639896,0.412310562561766,0.8835226340609272]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjvw9JSGITPdQ\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002f2u2\u002fxSWfzD8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8zMzMzMzPTPzMzMzMzM9M\u002fD0lIYhM91L8PSUhiEz3Uvw9JSGITPdS\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fMzMzMzMz0z+amZmZmZm5P5qZmZmZmbk\u002f2u2\u002fxSWfzD+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002fC2P\u002fURga0j+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z+m4X\u002fXS2PaPzMzMzMzM9M\u002fC2P\u002fURgawj+Q4U3QVRPXvw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-07-06T00:00:00","2026-07-06T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 06.07.2026"}},"name":"2026-07-06T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.447213595499958,0.1,0.2142857142857143],[-20.0,0.7,0.1414213562373095,0.3030457633656632],[-19.5,0.4123105625617661,0.10000000000000003,0.21428571428571436],[-19.0,0.0,0.0,0.0],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.3,0.09999999999999998,0.21428571428571422],[-17.5,0.2,-0.1,-0.2142857142857143],[-17.0,-0.31622776601683794,0.0,0.0],[-16.5,-0.4242640687119285,0.0,0.0],[-16.0,0.28284271247461906,0.0,0.0],[-15.5,0.223606797749979,0.0,0.0],[-15.0,0.223606797749979,-0.1,-0.2142857142857143],[-14.5,0.28284271247461906,0.1,0.2142857142857143],[-14.0,0.223606797749979,-0.1414213562373095,-0.3030457633656632],[-13.5,0.31622776601683794,0.1,0.2142857142857143],[-13.0,0.31622776601683794,0.2,0.4285714285714286],[-12.5,0.3,0.1,0.2142857142857143],[-12.0,0.3,0.1,0.2142857142857143],[-11.5,0.3,0.1,0.2142857142857143],[-11.0,0.4,0.1,0.2142857142857143],[-10.5,0.4,0.1,0.2142857142857143],[-10.0,0.31622776601683794,0.1,0.2142857142857143],[-9.5,0.14142135623730953,0.1,0.2142857142857143],[-9.0,0.2,0.1,0.2142857142857143],[-8.5,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-8.0,0.447213595499958,0.10000000000000003,0.21428571428571436],[-7.5,0.447213595499958,0.10000000000000003,0.21428571428571436],[-7.0,0.5,0.2,0.4285714285714286],[-6.5,0.36055512754639896,0.14142135623730948,0.30304576336566313],[-6.0,0.5,0.2,0.4285714285714286],[-5.5,0.36055512754639896,0.14142135623730948,0.30304576336566313],[-5.0,0.36055512754639896,0.14142135623730948,0.30304576336566313],[-4.5,0.36055512754639896,0.09999999999999998,0.21428571428571422],[-4.0,0.36055512754639896,0.09999999999999998,0.21428571428571422],[-3.5,0.447213595499958,0.10000000000000003,0.21428571428571436],[-3.0,0.36055512754639896,0.0,0.0],[-2.5,0.447213595499958,0.10000000000000003,0.21428571428571436],[-2.0,0.4123105625617661,0.0,0.0],[-1.5,0.2,-0.09999999999999998,-0.21428571428571422],[-1.0,-0.28284271247461906,-0.316227766016838,-0.6776309271789386],[-0.5,-0.7211102550927979,-0.412310562561766,-0.8835226340609272]],"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMP9rtv8Uln8w\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPw9JSGITPdQ\u002fD0lIYhM91D8zMzMzMzPTPzMzMzMzM9M\u002fMzMzMzMz0z+amZmZmZnZP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fD0lIYhM91D\u002fa7b\u002fFJZ\u002fcP9rtv8Uln9w\u002fAAAAAAAA4D+Q4U3QVRPXPwAAAAAAAOA\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z\u002fa7b\u002fFJZ\u002fcP5DhTdBVE9c\u002f2u2\u002fxSWf3D+m4X\u002fXS2PaP5qZmZmZmck\u002fC2P\u002fURga0r+Q4U3QVRPnvw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-07-20T00:00:00","2026-07-20T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 20.07.2026"}},"name":"2026-07-20T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,-0.1,-0.2142857142857143],[-20.0,-0.7071067811865475,-0.1,-0.2142857142857143],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.1,0.1,0.2142857142857143],[-18.5,0.4,0.14142135623730953,0.30304576336566325],[-18.0,0.3,0.0,0.0],[-17.5,0.3,0.09999999999999998,0.21428571428571422],[-17.0,-0.4123105625617661,-0.10000000000000003,-0.21428571428571436],[-16.5,-0.5,-0.10000000000000003,-0.21428571428571436],[-16.0,0.14142135623730953,-0.14142135623730953,-0.30304576336566325],[-15.5,0.28284271247461906,0.1,0.2142857142857143],[-15.0,0.31622776601683794,0.22360679774997896,0.47915742374995496],[-14.5,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-14.0,0.4123105625617661,0.2,0.4285714285714286],[-13.5,0.4123105625617661,0.10000000000000003,0.21428571428571436],[-13.0,0.4,0.14142135623730953,0.30304576336566325],[-12.5,0.4,0.10000000000000003,0.21428571428571436],[-12.0,0.4,0.10000000000000003,0.21428571428571436],[-11.5,0.5,0.2,0.4285714285714286],[-11.0,0.5,0.09999999999999998,0.21428571428571422],[-10.5,0.5,0.09999999999999998,0.21428571428571422],[-10.0,0.4123105625617661,0.10000000000000003,0.21428571428571436],[-9.5,0.28284271247461906,0.14142135623730953,0.30304576336566325],[-9.0,0.223606797749979,0.1,0.2142857142857143],[-8.5,0.3,-0.1,-0.2142857142857143],[-8.0,0.5099019513592785,0.1414213562373095,0.3030457633656632],[-7.5,0.5099019513592785,0.1414213562373095,0.3030457633656632],[-7.0,0.5385164807134505,0.14142135623730948,0.30304576336566313],[-6.5,0.447213595499958,0.10000000000000003,0.21428571428571436],[-6.0,0.58309518948453,0.09999999999999998,0.21428571428571422],[-5.5,0.5385164807134505,0.2,0.4285714285714286],[-5.0,0.5385164807134505,0.2,0.4285714285714286],[-4.5,0.6324555320336759,0.3,0.6428571428571429],[-4.0,0.6324555320336759,0.3,0.6428571428571429],[-3.5,0.7280109889280517,0.29999999999999993,0.6428571428571428],[-3.0,0.7280109889280517,0.39999999999999997,0.8571428571428571],[-2.5,0.8246211251235323,0.4,0.8571428571428572],[-2.0,0.9055385138137417,0.5,1.0714285714285714],[-1.5,0.7,0.49999999999999994,1.0714285714285714],[-1.0,0.5385164807134505,0.7,1.4999999999999998],[-0.5,0.58309518948453,0.9055385138137416,1.940439672458018]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fMO39mnqDmv6bhf9dLY9o\u002fmpmZmZmZuT+amZmZmZnZPzMzMzMzM9M\u002fMzMzMzMz0z+m4X\u002fXS2PavwAAAAAAAOC\u002fC2P\u002fURgawj8LY\u002f9RGBrSPw9JSGITPdQ\u002fD0lIYhM91D+m4X\u002fXS2PaP6bhf9dLY9o\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fAAAAAAAA4D8AAAAAAADgPwAAAAAAAOA\u002fpuF\u002f10tj2j8LY\u002f9RGBrSP9rtv8Uln8w\u002fMzMzMzMz0z9fJqjlHVHgP18mqOUdUeA\u002fXa4g6oY74T\u002fa7b\u002fFJZ\u002fcP7RPKT63qOI\u002fXa4g6oY74T9driDqhjvhPw9JSGITPeQ\u002fD0lIYhM95D8gY5Kz3UvnPyBjkrPdS+c\u002fpuF\u002f10tj6j+gJsPnK\u002frsP2ZmZmZmZuY\u002fXa4g6oY74T+0Tyk+t6jiPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-08-03T00:00:00","2026-08-03T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 03.08.2026"}},"name":"2026-08-03T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,-0.6082762530298219,0.09999999999999998,0.21428571428571422],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.0,-0.1,-0.2142857142857143],[-18.5,0.3,-0.10000000000000003,-0.21428571428571436],[-18.0,0.2,-0.09999999999999998,-0.21428571428571422],[-17.5,0.2,-0.09999999999999998,-0.21428571428571422],[-17.0,-0.31622776601683794,0.10000000000000003,0.21428571428571436],[-16.5,-0.4242640687119285,0.10000000000000003,0.21428571428571436],[-16.0,0.28284271247461906,0.14142135623730953,0.30304576336566325],[-15.5,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-15.0,0.36055512754639896,0.22360679774997894,0.47915742374995485],[-14.5,0.36055512754639896,0.22360679774997894,0.47915742374995485],[-14.0,0.36055512754639896,-0.14142135623730953,-0.30304576336566325],[-13.5,0.36055512754639896,-0.14142135623730953,-0.30304576336566325],[-13.0,0.36055512754639896,-0.22360679774997902,-0.47915742374995507],[-12.5,0.31622776601683794,-0.14142135623730953,-0.30304576336566325],[-12.0,0.31622776601683794,-0.14142135623730953,-0.30304576336566325],[-11.5,0.4123105625617661,-0.1414213562373095,-0.3030457633656632],[-11.0,0.4123105625617661,-0.1414213562373095,-0.3030457633656632],[-10.5,0.4123105625617661,-0.1414213562373095,-0.3030457633656632],[-10.0,0.36055512754639896,-0.14142135623730953,-0.30304576336566325],[-9.5,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-9.0,0.3,0.1414213562373095,0.3030457633656632],[-8.5,0.5099019513592785,0.223606797749979,0.47915742374995496],[-8.0,0.6324555320336759,0.1414213562373095,0.3030457633656632],[-7.5,0.6324555320336759,0.1414213562373095,0.3030457633656632],[-7.0,0.6708203932499369,0.14142135623730948,0.30304576336566313],[-6.5,0.58309518948453,0.14142135623730948,0.30304576336566313],[-6.0,0.6708203932499369,0.09999999999999998,0.21428571428571422],[-5.5,0.58309518948453,0.09999999999999998,0.21428571428571422],[-5.0,0.58309518948453,0.09999999999999998,0.21428571428571422],[-4.5,0.5385164807134505,-0.09999999999999998,-0.21428571428571422],[-4.0,0.5385164807134505,-0.09999999999999998,-0.21428571428571422],[-3.5,0.6324555320336759,-0.09999999999999998,-0.21428571428571422],[-3.0,0.6324555320336759,-0.09999999999999998,-0.21428571428571422],[-2.5,0.7071067811865475,-0.14142135623730956,-0.3030457633656633],[-2.0,0.8,-0.1414213562373095,-0.3030457633656632],[-1.5,0.7071067811865475,0.1,0.2142857142857143],[-1.0,0.5385164807134505,0.0,0.0],[-0.5,0.447213595499958,-0.14142135623730948,-0.30304576336566313]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j\u002fHSbbC\u002f3bjv6bhf9dLY9o\u002fAAAAAAAAAAAzMzMzMzPTP5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uv48U\u002f3okJ9u\u002fC2P\u002fURga0j8PSUhiEz3UP5DhTdBVE9c\u002fkOFN0FUT1z+Q4U3QVRPXP5DhTdBVE9c\u002fkOFN0FUT1z8PSUhiEz3UPw9JSGITPdQ\u002fpuF\u002f10tj2j+m4X\u002fXS2PaP6bhf9dLY9o\u002fkOFN0FUT1z8PSUhiEz3UPzMzMzMzM9M\u002fXyao5R1R4D8PSUhiEz3kPw9JSGITPeQ\u002fY\u002fJPVFx35T+0Tyk+t6jiP2PyT1Rcd+U\u002ftE8pPreo4j+0Tyk+t6jiP12uIOqGO+E\u002fXa4g6oY74T8PSUhiEz3kPw9JSGITPeQ\u002fzDt\u002fZp6g5j+amZmZmZnpP8w7f2aeoOY\u002fXa4g6oY74T\u002fa7b\u002fFJZ\u002fcPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-08-17T00:00:00","2026-08-17T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 17.08.2026"}},"name":"2026-08-17T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.447213595499958,0.1,0.2142857142857143],[-20.0,0.7,0.1414213562373095,0.3030457633656632],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.0,0.0,0.0],[-18.5,0.31622776601683794,0.1,0.2142857142857143],[-18.0,0.3,0.09999999999999998,0.21428571428571422],[-17.5,0.2,0.0,0.0],[-17.0,-0.36055512754639896,-0.1,-0.2142857142857143],[-16.5,-0.5,-0.10000000000000003,-0.21428571428571436],[-16.0,0.223606797749979,-0.1,-0.2142857142857143],[-15.5,0.1,-0.3,-0.6428571428571429],[-15.0,0.1,-0.31622776601683794,-0.6776309271789385],[-14.5,0.2,-0.3,-0.6428571428571429],[-14.0,0.2,-0.22360679774997896,-0.47915742374995496],[-13.5,0.3,-0.2,-0.4285714285714286],[-13.0,0.3,-0.2,-0.4285714285714286],[-12.5,-0.31622776601683794,-0.2,-0.4285714285714286],[-12.0,-0.31622776601683794,-0.2,-0.4285714285714286],[-11.5,-0.31622776601683794,-0.22360679774997902,-0.47915742374995507],[-11.0,-0.4123105625617661,-0.2,-0.4285714285714286],[-10.5,-0.4123105625617661,-0.2,-0.4285714285714286],[-10.0,0.2,-0.22360679774997896,-0.47915742374995496],[-9.5,0.1,-0.22360679774997896,-0.47915742374995496],[-9.0,0.1,-0.19999999999999998,-0.42857142857142855],[-8.5,0.223606797749979,-0.3,-0.6428571428571429],[-8.0,0.447213595499958,-0.19999999999999996,-0.42857142857142844],[-7.5,0.447213595499958,-0.19999999999999996,-0.42857142857142844],[-7.0,0.5,-0.19999999999999996,-0.42857142857142844],[-6.5,0.4242640687119285,-0.2,-0.4285714285714286],[-6.0,0.58309518948453,-0.09999999999999998,-0.21428571428571422],[-5.5,0.58309518948453,0.0,0.0],[-5.0,0.58309518948453,0.0,0.0],[-4.5,0.6708203932499369,0.14142135623730948,0.30304576336566313],[-4.0,0.7280109889280517,0.19999999999999996,0.42857142857142844],[-3.5,0.8246211251235323,0.20000000000000007,0.4285714285714287],[-3.0,0.8246211251235323,0.20000000000000007,0.4285714285714287],[-2.5,0.9055385138137417,0.20000000000000007,0.4285714285714287],[-2.0,1.1,0.30000000000000004,0.642857142857143],[-1.5,1.118033988749895,0.4123105625617662,0.8835226340609275],[-1.0,1.1704699910719625,0.632455532033676,1.3552618543578772],[-0.5,1.3038404810405297,0.9486832980505139,2.0328927815368156]],"x":{"dtype":"f8","bdata":"2u2\u002fxSWf3D9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT+Q4U3QVRPXvwAAAAAAAOC\u002f2u2\u002fxSWfzD+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZyT+amZmZmZnJPzMzMzMzM9M\u002fMzMzMzMz0z8PSUhiEz3Uvw9JSGITPdS\u002fD0lIYhM91L+m4X\u002fXS2Pav6bhf9dLY9q\u002fmpmZmZmZyT+amZmZmZm5P5qZmZmZmbk\u002f2u2\u002fxSWfzD\u002fa7b\u002fFJZ\u002fcP9rtv8Uln9w\u002fAAAAAAAA4D+PFP96JCfbP7RPKT63qOI\u002ftE8pPreo4j+0Tyk+t6jiP2PyT1Rcd+U\u002fIGOSs91L5z+m4X\u002fXS2PqP6bhf9dLY+o\u002foCbD5yv67D+amZmZmZnxP6j0l5t34\u002fE\u002f5qfJvT668j\u002faURTWh9z0Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-08-31T00:00:00","2026-08-31T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 31.08.2026"}},"name":"2026-08-31T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,-0.1,-0.2142857142857143],[-20.0,0.7,0.0,0.0],[-19.5,0.447213595499958,0.1,0.2142857142857143],[-19.0,0.1,0.1,0.2142857142857143],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.223606797749979,-0.1414213562373095,-0.3030457633656632],[-17.5,0.223606797749979,0.1,0.2142857142857143],[-17.0,0.3,0.2,0.4285714285714286],[-16.5,-0.36055512754639896,0.2,0.4285714285714286],[-16.0,0.28284271247461906,0.1,0.2142857142857143],[-15.5,0.31622776601683794,0.3,0.6428571428571429],[-15.0,0.28284271247461906,0.223606797749979,0.47915742374995496],[-14.5,0.28284271247461906,0.2,0.4285714285714286],[-14.0,0.223606797749979,0.1,0.2142857142857143],[-13.5,0.31622776601683794,0.1,0.2142857142857143],[-13.0,0.3,0.0,0.0],[-12.5,0.3,0.1,0.2142857142857143],[-12.0,0.3,0.1,0.2142857142857143],[-11.5,0.4,0.14142135623730953,0.30304576336566325],[-11.0,0.4,0.1,0.2142857142857143],[-10.5,0.4,0.1,0.2142857142857143],[-10.0,0.31622776601683794,0.1414213562373095,0.3030457633656632],[-9.5,0.14142135623730953,0.1,0.2142857142857143],[-9.0,0.2,0.1,0.2142857142857143],[-8.5,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-8.0,0.4123105625617661,-0.1,-0.2142857142857143],[-7.5,0.447213595499958,0.0,0.0],[-7.0,0.447213595499958,-0.09999999999999998,-0.21428571428571422],[-6.5,0.36055512754639896,-0.09999999999999998,-0.21428571428571422],[-6.0,0.447213595499958,-0.14142135623730948,-0.30304576336566313],[-5.5,0.447213595499958,-0.14142135623730948,-0.30304576336566313],[-5.0,0.5385164807134505,-0.09999999999999998,-0.21428571428571422],[-4.5,0.5385164807134505,-0.14142135623730948,-0.30304576336566313],[-4.0,0.6082762530298219,-0.1414213562373095,-0.3030457633656632],[-3.5,0.7071067811865475,-0.14142135623730956,-0.3030457633656633],[-3.0,0.7071067811865475,-0.14142135623730956,-0.3030457633656633],[-2.5,0.9,-0.1,-0.2142857142857143],[-2.0,1.104536101718726,0.1,0.2142857142857143],[-1.5,1.140175425099138,0.09999999999999998,0.21428571428571422],[-1.0,1.1704699910719625,0.0,0.0],[-0.5,1.2206555615733703,-0.10000000000000009,-0.2142857142857145]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP9rtv8Uln9w\u002fmpmZmZmZuT8PSUhiEz3UP9rtv8Uln8w\u002f2u2\u002fxSWfzD8zMzMzMzPTP5DhTdBVE9e\u002fC2P\u002fURga0j8PSUhiEz3UPwtj\u002f1EYGtI\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPw9JSGITPdQ\u002fMzMzMzMz0z8zMzMzMzPTPzMzMzMzM9M\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fD0lIYhM91D+m4X\u002fXS2PaP9rtv8Uln9w\u002f2u2\u002fxSWf3D+Q4U3QVRPXP9rtv8Uln9w\u002f2u2\u002fxSWf3D9driDqhjvhP12uIOqGO+E\u002fx0m2wv924z\u002fMO39mnqDmP8w7f2aeoOY\u002fzczMzMzM7D\u002fTISIMLqzxPyMPKJYoPvI\u002f5qfJvT668j\u002fSNUogzofzPw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-09-14T00:00:00","2026-09-14T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 14.09.2026"}},"name":"2026-09-14T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,0.7,0.0,0.0],[-19.5,0.4123105625617661,-0.1,-0.2142857142857143],[-19.0,0.0,-0.1,-0.2142857142857143],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.2,-0.1,-0.2142857142857143],[-17.5,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-17.0,-0.4123105625617661,-0.14142135623730953,-0.30304576336566325],[-16.5,-0.4242640687119285,-0.09999999999999998,-0.21428571428571422],[-16.0,0.28284271247461906,0.0,0.0],[-15.5,0.223606797749979,-0.09999999999999998,-0.21428571428571422],[-15.0,0.28284271247461906,0.0,0.0],[-14.5,0.223606797749979,-0.1,-0.2142857142857143],[-14.0,0.31622776601683794,0.09999999999999998,0.21428571428571422],[-13.5,0.3,-0.1,-0.2142857142857143],[-13.0,0.3,0.0,0.0],[-12.5,-0.4123105625617661,-0.14142135623730953,-0.30304576336566325],[-12.0,0.4,0.10000000000000003,0.21428571428571436],[-11.5,0.4,0.0,0.0],[-11.0,0.5,0.09999999999999998,0.21428571428571422],[-10.5,0.4,0.0,0.0],[-10.0,0.31622776601683794,0.0,0.0],[-9.5,0.14142135623730953,0.0,0.0],[-9.0,0.2,0.0,0.0],[-8.5,0.3,-0.1,-0.2142857142857143],[-8.0,0.4123105625617661,0.0,0.0],[-7.5,0.5099019513592785,0.1414213562373095,0.3030457633656632],[-7.0,0.447213595499958,0.0,0.0],[-6.5,0.36055512754639896,0.0,0.0],[-6.0,0.447213595499958,0.0,0.0],[-5.5,0.4123105625617661,-0.1,-0.2142857142857143],[-5.0,0.5099019513592785,-0.1,-0.2142857142857143],[-4.5,0.5099019513592785,-0.1,-0.2142857142857143],[-4.0,0.6,-0.1,-0.2142857142857143],[-3.5,0.6,-0.1414213562373095,-0.3030457633656632],[-3.0,0.6,-0.1414213562373095,-0.3030457633656632],[-2.5,0.8,-0.09999999999999998,-0.21428571428571422],[-2.0,0.9,-0.22360679774997905,-0.4791574237499551],[-1.5,0.9219544457292888,-0.22360679774997902,-0.47915742374995507],[-1.0,0.9486832980505138,-0.22360679774997905,-0.4791574237499551],[-0.5,1.7117242768623688,1.1401754250991378,2.4432330537838665]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UP5qZmZmZmck\u002fD0lIYhM91D+m4X\u002fXS2Pav48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8PSUhiEz3UPzMzMzMzM9M\u002fMzMzMzMz0z+m4X\u002fXS2Pav5qZmZmZmdk\u002fmpmZmZmZ2T8AAAAAAADgP5qZmZmZmdk\u002fD0lIYhM91D8LY\u002f9RGBrCP5qZmZmZmck\u002fMzMzMzMz0z+m4X\u002fXS2PaP18mqOUdUeA\u002f2u2\u002fxSWf3D+Q4U3QVRPXP9rtv8Uln9w\u002fpuF\u002f10tj2j9fJqjlHVHgP18mqOUdUeA\u002fMzMzMzMz4z8zMzMzMzPjPzMzMzMzM+M\u002fmpmZmZmZ6T\u002fNzMzMzMzsPyrkGZymgO0\u002flm1sE51b7j88Ss7+OGP7Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-09-28T00:00:00","2026-09-28T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 28.09.2026"}},"name":"2026-09-28T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,0.7,0.0,0.0],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.0,0.0,0.0],[-18.5,0.31622776601683794,0.0,0.0],[-18.0,0.3,0.09999999999999998,0.21428571428571422],[-17.5,0.2,-0.1414213562373095,-0.3030457633656632],[-17.0,-0.4123105625617661,0.0,0.0],[-16.5,-0.4242640687119285,0.0,0.0],[-16.0,0.28284271247461906,0.0,0.0],[-15.5,0.223606797749979,0.0,0.0],[-15.0,0.28284271247461906,0.0,0.0],[-14.5,0.28284271247461906,0.1,0.2142857142857143],[-14.0,0.31622776601683794,0.0,0.0],[-13.5,0.4123105625617661,0.14142135623730953,0.30304576336566325],[-13.0,0.4123105625617661,0.14142135623730953,0.30304576336566325],[-12.5,0.4,0.1,0.2142857142857143],[-12.0,0.4,0.0,0.0],[-11.5,0.4,0.0,0.0],[-11.0,0.5,0.0,0.0],[-10.5,0.5,0.09999999999999998,0.21428571428571422],[-10.0,0.4123105625617661,0.10000000000000003,0.21428571428571436],[-9.5,0.28284271247461906,0.14142135623730953,0.30304576336566325],[-9.0,0.223606797749979,0.1,0.2142857142857143],[-8.5,0.31622776601683794,0.1,0.2142857142857143],[-8.0,0.4,-0.1,-0.2142857142857143],[-7.5,0.4,-0.1414213562373095,-0.3030457633656632],[-7.0,0.4,-0.2,-0.4285714285714286],[-6.5,0.3,-0.2,-0.4285714285714286],[-6.0,0.4123105625617661,-0.1,-0.2142857142857143],[-5.5,0.4,-0.1,-0.2142857142857143],[-5.0,0.4,-0.1414213562373095,-0.3030457633656632],[-4.5,0.4,-0.1414213562373095,-0.3030457633656632],[-4.0,0.5099019513592785,-0.1414213562373095,-0.3030457633656632],[-3.5,0.5099019513592785,-0.1414213562373095,-0.3030457633656632],[-3.0,0.5099019513592785,-0.1414213562373095,-0.3030457633656632],[-2.5,0.6082762530298219,-0.22360679774997905,-0.4791574237499551],[-2.0,0.6324555320336759,-0.36055512754639896,-0.7726181304565691],[-1.5,0.6708203932499369,-0.31622776601683794,-0.6776309271789385],[-1.0,0.8602325267042626,-0.28284271247461906,-0.6060915267313265],[-0.5,1.6031219541881399,-0.31622776601683794,-0.6776309271789385]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fAAAAAAAAAAAPSUhiEz3UPzMzMzMzM9M\u002fmpmZmZmZyT+m4X\u002fXS2Pav48U\u002f3okJ9u\u002fC2P\u002fURga0j\u002fa7b\u002fFJZ\u002fMPwtj\u002f1EYGtI\u002fC2P\u002fURga0j8PSUhiEz3UP6bhf9dLY9o\u002fpuF\u002f10tj2j+amZmZmZnZP5qZmZmZmdk\u002fmpmZmZmZ2T8AAAAAAADgPwAAAAAAAOA\u002fpuF\u002f10tj2j8LY\u002f9RGBrSP9rtv8Uln8w\u002fD0lIYhM91D+amZmZmZnZP5qZmZmZmdk\u002fmpmZmZmZ2T8zMzMzMzPTP6bhf9dLY9o\u002fmpmZmZmZ2T+amZmZmZnZP5qZmZmZmdk\u002fXyao5R1R4D9fJqjlHVHgP18mqOUdUeA\u002fx0m2wv924z8PSUhiEz3kP2PyT1Rcd+U\u002f484kXQaH6z+Azcs0Y6b5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-10-12T00:00:00","2026-10-12T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 12.10.2026"}},"name":"2026-10-12T00:00:00","traces":[12,13,19]},{"data":[{"customdata":[[-20.5,0.4123105625617661,0.0,0.0],[-20.0,0.7,0.0,0.0],[-19.5,0.4123105625617661,0.0,0.0],[-19.0,0.1,0.1,0.1],[-18.5,0.4123105625617661,0.10000000000000003,0.10000000000000003],[-18.0,0.3,0.0,0.0],[-17.5,0.3,0.09999999999999998,0.09999999999999998],[-17.0,-0.447213595499958,-0.1,-0.1],[-16.5,-0.5,-0.10000000000000003,-0.10000000000000003],[-16.0,0.223606797749979,-0.1,-0.1],[-15.5,0.1,-0.2,-0.2],[-15.0,0.2,-0.2,-0.2],[-14.5,0.2,-0.2,-0.2],[-14.0,-0.31622776601683794,-0.2,-0.2],[-13.5,-0.31622776601683794,-0.22360679774997902,-0.22360679774997902],[-13.0,-0.4123105625617661,-0.2,-0.2],[-12.5,-0.447213595499958,-0.2,-0.2],[-12.0,-0.447213595499958,-0.2,-0.2],[-11.5,-0.4123105625617661,-0.1,-0.1],[-11.0,-0.5385164807134505,-0.2,-0.2],[-10.5,-0.5099019513592785,-0.1,-0.1],[-10.0,-0.31622776601683794,-0.22360679774997902,-0.22360679774997902],[-9.5,0.2,-0.2,-0.2],[-9.0,0.1,-0.2,-0.2],[-8.5,0.1,-0.22360679774997896,-0.22360679774997896],[-8.0,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-7.5,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-7.0,0.31622776601683794,-0.14142135623730953,-0.14142135623730953],[-6.5,0.2,-0.09999999999999998,-0.09999999999999998],[-6.0,0.31622776601683794,-0.10000000000000003,-0.10000000000000003],[-5.5,0.3,-0.10000000000000003,-0.10000000000000003],[-5.0,0.4,0.0,0.0],[-4.5,0.4,0.0,0.0],[-4.0,0.5099019513592785,0.0,0.0],[-3.5,0.6082762530298219,0.09999999999999998,0.09999999999999998],[-3.0,0.6,0.1414213562373095,0.1414213562373095],[-2.5,0.7071067811865475,0.09999999999999998,0.09999999999999998],[-2.0,0.7071067811865475,0.1414213562373095,0.1414213562373095],[-1.5,0.7615773105863908,0.09999999999999998,0.09999999999999998],[-1.0,0.9219544457292886,0.09999999999999998,0.09999999999999998],[-0.5,1.5132745950421556,-0.14142135623730956,-0.14142135623730956]],"x":{"dtype":"f8","bdata":"puF\u002f10tj2j9mZmZmZmbmP6bhf9dLY9o\u002fmpmZmZmZuT+m4X\u002fXS2PaPzMzMzMzM9M\u002fMzMzMzMz0z\u002fa7b\u002fFJZ\u002fcvwAAAAAAAOC\u002f2u2\u002fxSWfzD+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZyT8PSUhiEz3Uvw9JSGITPdS\u002fpuF\u002f10tj2r\u002fa7b\u002fFJZ\u002fcv9rtv8Uln9y\u002fpuF\u002f10tj2r9driDqhjvhv18mqOUdUeC\u002fD0lIYhM91L+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT8PSUhiEz3UPw9JSGITPdQ\u002fD0lIYhM91D+amZmZmZnJPw9JSGITPdQ\u002fMzMzMzMz0z+amZmZmZnZP5qZmZmZmdk\u002fXyao5R1R4D\u002fHSbbC\u002f3bjPzMzMzMzM+M\u002fzDt\u002fZp6g5j\u002fMO39mnqDmP4wDS2HXXug\u002fKeQZnKaA7T\u002fiLflrXzb4Pw=="},"y":{"dtype":"f8","bdata":"AAAAAACANMAAAAAAAAA0wAAAAAAAgDPAAAAAAAAAM8AAAAAAAIAywAAAAAAAADLAAAAAAACAMcAAAAAAAAAxwAAAAAAAgDDAAAAAAAAAMMAAAAAAAAAvwAAAAAAAAC7AAAAAAAAALcAAAAAAAAAswAAAAAAAACvAAAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-11-11T00:00:00","2026-11-11T00:00:00"],"y":[-1.7615773105863908,2.711724276862369],"type":"scatter"}],"layout":{"title":{"text":"IV-66N \u2014 11.11.2026"}},"name":"2026-11-11T00:00:00","traces":[12,13,19]}]);
+                        }).then(function(){
+                            
+(function () {
+    const divId = "plotly_IV-66N";
+    const gd = document.getElementById(divId);
+    if (!gd) return;
+    const shapePrefix = divId + "_selected_depth_";
+    const selectionPalette = ["#d62728", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b"];
+    const meta = gd.layout.meta || {};
+    const baseAnnotationCount = meta.base_annotation_count || 0;
+    const frameAnchorArrows = meta.frame_anchor_arrows || {};
+    const baseAnnotations = (gd.layout.annotations || []).slice(0, baseAnnotationCount);
+    const polarData = meta.polar_data || {};
+    const polarDates = polarData.dates || [];
+    const polarSeries = polarData.by_depth || {};
+    const polarLimitData = meta.polar_limit_data || {};
+    const polarMaxScale = meta.polar_max_scale;
+    const polarTraceSlots = meta.polar_trace_slots || [];
+    const selectedDepthTraceIndices = meta.selected_depth_trace_indices || [];
+    const depthSelectionColors = meta.depth_selection_colors || {};
+    const selectedProfileTraceIndex = meta.selected_profile_trace_index;
+    const polarDepthKeys = polarData.depths || [];
+    const maxSelectedDepths = meta.max_selected_depths || 5;
+    let selectedDepths = (meta.initial_selected_depths || []).slice();
+    const depthLegendVisibility = {};
+    const depthKeyByTraceIndex = {};
+    let activeDateIndex = meta.initial_date_index;
+    let activeFrameName = polarDates[activeDateIndex];
+    let isUpdating = false;
+    let updateScheduled = false;
+    let polarStateVersion = 0;
+    let queuedPolarVersion = 0;
+    let queuedDateIndex = activeDateIndex;
+    let queuedFrameName = activeFrameName;
+    const limitTheta = Array.from({length: 181}, function (_, index) {
+        return index * 2;
+    });
+
+    const summary = document.createElement("section");
+    summary.id = divId + "_depth_summary";
+    summary.className = "plotly-depth-summary";
+    summary.innerHTML =
+        '<table><caption>Selected depths (maximum ' + maxSelectedDepths + ')</caption>' +
+        '<thead><tr>' +
+        '<th aria-label="Color"></th><th>Hl. [m]</th><th>R [mm]</th>' +
+        '<th>Az [°]</th><th>Δ [mm]</th><th>ς [°]</th>' +
+        '<th>ν [mm/mes.] / prev.</th></tr></thead>' +
+        '<tbody></tbody></table><div class="selection-status" ' +
+        'aria-live="polite"></div>';
+    summary.setAttribute("aria-label", "Selected depth values");
+    const container = document.createElement("div");
+    container.className = "plotly-preview-container";
+    gd.parentNode.insertBefore(container, gd);
+    container.appendChild(gd);
+    container.appendChild(summary);
+    function positionSummary() {
+        const layout = gd._fullLayout;
+        const size = layout && layout._size;
+        const polar = layout && layout.polar;
+        const polar2 = layout && layout.polar2;
+        if (!size || !polar || !polar2) return;
+        const leftDomain = Math.min(polar.domain.x[0], polar2.domain.x[0]);
+        const rightDomain = Math.max(polar.domain.x[1], polar2.domain.x[1]);
+        const lowerDomain = Math.min(polar.domain.y[0], polar2.domain.y[0]);
+        summary.style.left = (size.l + leftDomain * size.w) + "px";
+        summary.style.top =
+            (size.t + (1 - lowerDomain) * size.h + 8) + "px";
+        summary.style.width = ((rightDomain - leftDomain) * size.w) + "px";
+    }
+    gd.on("plotly_afterplot", positionSummary);
+    positionSummary();
+    const summaryBody = summary.querySelector("tbody");
+    const selectionStatus = summary.querySelector(".selection-status");
+
+    function nearestPolarDepth(y) {
+        const numericY = Number(y);
+        if (!Number.isFinite(numericY)) return null;
+        let nearest = null;
+        let nearestDistance = Infinity;
+        polarDepthKeys.forEach(function (depthKey) {
+            const distance = Math.abs(Number(depthKey) - numericY);
+            if (Number.isFinite(distance) && distance < nearestDistance) {
+                nearest = depthKey;
+                nearestDistance = distance;
+            }
+        });
+        return nearest;
+    }
+
+    function stateAt(depthKey, dateIndex) {
+        const series = polarSeries[depthKey];
+        if (!series || dateIndex < 0 || dateIndex >= polarDates.length) return null;
+        const magnitude = series.r[dateIndex];
+        const theta = series.theta[dateIndex];
+        const resultant = series.resultant[dateIndex];
+        if (magnitude === null || theta === null || resultant === null) return null;
+        const limits = polarLimitData[depthKey] || [];
+        let previousMagnitude = null;
+        let previousTheta = null;
+        for (let previousIndex = dateIndex - 1; previousIndex >= 0; previousIndex--) {
+            previousMagnitude = series.r[previousIndex];
+            previousTheta = series.theta[previousIndex];
+            if (previousMagnitude !== null && previousTheta !== null) break;
+            previousMagnitude = null;
+            previousTheta = null;
+        }
+        const incrementHistoryR = [];
+        const incrementHistoryTheta = [];
+        for (let historyIndex = 1; historyIndex <= dateIndex; historyIndex++) {
+            const historyDelta = series.delta[historyIndex];
+            const historySigma = series.sigma[historyIndex];
+            if (historyDelta !== null && historySigma !== null) {
+                incrementHistoryR.push(historyDelta);
+                incrementHistoryTheta.push(historySigma);
+            }
+        }
+        const historicalR = series.r.slice(0, dateIndex);
+        const historicalTheta = series.theta.slice(0, dateIndex);
+        const historyR = [];
+        const historyTheta = [];
+        historicalR.forEach(function (value, index) {
+            if (value !== null && historicalTheta[index] !== null) {
+                historyR.push(value);
+                historyTheta.push(historicalTheta[index]);
+            }
+        });
+        return {
+            depth: Number(depthKey),
+            resultant: resultant,
+            r: magnitude,
+            theta: theta,
+            previousR: previousMagnitude,
+            previousTheta: previousTheta,
+            delta: series.delta[dateIndex],
+            sigma: series.sigma[dateIndex],
+            nu: series.nu[dateIndex],
+            nuPrev: series.nu_prev[dateIndex],
+            limit: limits[dateIndex] === undefined ? null : limits[dateIndex],
+            incrementHistoryR: incrementHistoryR,
+            incrementHistoryTheta: incrementHistoryTheta,
+            historyR: historyR,
+            historyTheta: historyTheta
+        };
+    }
+
+    function selectedRows(dateIndex) {
+        return selectedDepths.slice().sort(function (a, b) {
+            return Number(b) - Number(a);
+        }).map(function (depthKey) {
+            const state = stateAt(depthKey, dateIndex);
+            if (!state) return null;
+            return {
+                depthKey: depthKey,
+                state: state,
+                color: depthSelectionColors[depthKey]
+            };
+        }).filter(function (row) {
+            return row !== null;
+        });
+    }
+
+    function renderSummaryTable(rows) {
+        const fragment = document.createDocumentFragment();
+        rows.forEach(function (row) {
+            const tr = document.createElement("tr");
+            const swatchCell = document.createElement("td");
+            const swatch = document.createElement("span");
+            swatch.className = "depth-color-swatch";
+            swatch.style.backgroundColor = row.color;
+            swatchCell.appendChild(swatch);
+            tr.appendChild(swatchCell);
+            [
+                row.state.depth.toFixed(1),
+                row.state.r.toFixed(2),
+                row.state.theta.toFixed(1),
+                row.state.delta === null ? "—" : row.state.delta.toFixed(2),
+                row.state.sigma === null ? "—" : row.state.sigma.toFixed(1),
+                row.state.nu === null ? "—" : row.state.nu.toFixed(2) +
+                    " / " + (row.state.nuPrev === null
+                        ? "—"
+                        : row.state.nuPrev.toFixed(2))
+            ].forEach(function (value) {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+            fragment.appendChild(tr);
+        });
+        summaryBody.replaceChildren(fragment);
+    }
+
+    function renderPolarState(dateIndex, frameName) {
+        const rows = selectedRows(dateIndex);
+        const traceIndices = [];
+        const visibility = [];
+        const thetaValues = [];
+        const radialValues = [];
+        const lineColors = [];
+        const markerColors = [];
+        const sortedDepths = selectedDepths.slice().sort(function (a, b) {
+            return Number(b) - Number(a);
+        });
+        const depthX = [];
+        const depthY = [];
+        const depthVisibility = [];
+        const depthShowlegend = [];
+        const depthColors = [];
+        const depthNames = [];
+        for (let slot = 0; slot < selectedDepthTraceIndices.length; slot++) {
+            const depthKey = sortedDepths[slot];
+            const traceIndex = selectedDepthTraceIndices[slot];
+            const series = depthKey ? polarSeries[depthKey] : null;
+            const color = depthKey
+                ? depthSelectionColors[depthKey]
+                : selectionPalette[slot % selectionPalette.length];
+            const hasDepthData = !!series && series.resultant.some(function (value) {
+                return value !== null;
+            });
+            depthKeyByTraceIndex[traceIndex] = depthKey || null;
+            if (
+                depthKey &&
+                !Object.prototype.hasOwnProperty.call(
+                    depthLegendVisibility,
+                    depthKey
+                )
+            ) {
+                const currentVisible = gd.data[traceIndex].visible;
+                depthLegendVisibility[depthKey] =
+                    currentVisible !== false && currentVisible !== "legendonly";
+            }
+            depthX.push(series ? polarDates : []);
+            depthY.push(series ? series.resultant : []);
+            depthVisibility.push(
+                !hasDepthData
+                    ? false
+                    : depthLegendVisibility[depthKey] === false
+                        ? "legendonly"
+                        : true
+            );
+            depthShowlegend.push(hasDepthData);
+            depthColors.push(color);
+            depthNames.push(
+                depthKey ? "Hl. " + Number(depthKey).toFixed(1) + " m"
+                    : "Selected depth slot " + (slot + 1)
+            );
+        }
+        for (let slot = 0; slot < polarTraceSlots.length; slot++) {
+            const row = rows[slot];
+            const state = row && row.state;
+            const color = row
+                ? row.color
+                : selectionPalette[slot % selectionPalette.length];
+            const indices = polarTraceSlots[slot];
+            const hasPrevious = !!state &&
+                state.previousR !== null && state.previousTheta !== null;
+            const hasIncrement = !!state &&
+                state.delta !== null && state.sigma !== null;
+            const hasIncrementHistory = !!state &&
+                state.incrementHistoryR.length > 0;
+            const hasLimit = !!state && state.limit !== null;
+            traceIndices.push(
+                indices.history,
+                indices.previous,
+                indices.current,
+                indices.increment_history,
+                indices.increment,
+                indices.limit
+            );
+            visibility.push(
+                !!state,
+                hasPrevious,
+                !!state,
+                hasIncrementHistory,
+                hasIncrement,
+                hasLimit
+            );
+            thetaValues.push(
+                state ? state.historyTheta : [],
+                hasPrevious ? [0, state.previousTheta] : [],
+                state ? [state.theta] : [],
+                hasIncrementHistory ? state.incrementHistoryTheta : [],
+                hasIncrement ? [0, state.sigma] : [],
+                hasLimit ? limitTheta : []
+            );
+            radialValues.push(
+                state ? state.historyR : [],
+                hasPrevious ? [0, state.previousR] : [],
+                state ? [state.r] : [],
+                hasIncrementHistory ? state.incrementHistoryR : [],
+                hasIncrement ? [0, state.delta] : [],
+                hasLimit ? limitTheta.map(function () { return state.limit; }) : []
+            );
+            lineColors.push(
+                color,
+                "rgba(130,130,130,0.85)",
+                color,
+                "rgba(130,130,130,0.45)",
+                color,
+                "blue"
+            );
+            markerColors.push(
+                color,
+                "rgba(130,130,130,0.85)",
+                color,
+                "rgba(130,130,130,0.45)",
+                color,
+                "blue"
+            );
+        }
+        const polarRestyle = Plotly.restyle(gd, {
+            visible: visibility,
+            theta: thetaValues,
+            r: radialValues,
+            "line.color": lineColors,
+            "marker.color": markerColors
+        }, traceIndices);
+        const depthRestyle = Plotly.restyle(gd, {
+            x: depthX,
+            y: depthY,
+            visible: depthVisibility,
+            showlegend: depthShowlegend,
+            "line.color": depthColors,
+            name: depthNames
+        }, selectedDepthTraceIndices);
+
+        const markerRestyle = Plotly.restyle(gd, {
+            x: [rows.map(function (row) { return row.state.resultant; })],
+            y: [rows.map(function (row) { return row.state.depth; })],
+            "marker.color": [rows.map(function (row) { return row.color; })]
+        }, [selectedProfileTraceIndex]);
+        renderSummaryTable(rows);
+
+        let maxIncrement = 0;
+        rows.forEach(function (row) {
+            row.state.incrementHistoryR.forEach(function (value) {
+                maxIncrement = Math.max(maxIncrement, value);
+            });
+            if (row.state.delta !== null) {
+                maxIncrement = Math.max(maxIncrement, row.state.delta);
+            }
+        });
+        const relayout = Plotly.relayout(gd, {
+            annotations: baseAnnotations.concat(frameAnchorArrows[frameName] || []),
+            "polar.radialaxis.range": [0, polarMaxScale],
+            "polar2.radialaxis.range": [0, Math.max(maxIncrement * 1.35, 0.05)]
+        });
+        return Promise.all([
+            polarRestyle,
+            depthRestyle,
+            markerRestyle,
+            relayout
+        ]);
+    }
+
+    function flushPolarUpdate() {
+        if (updateScheduled || isUpdating) return;
+        updateScheduled = true;
+        requestAnimationFrame(function () {
+            updateScheduled = false;
+            isUpdating = true;
+            const dateIndex = queuedDateIndex;
+            const frameName = queuedFrameName;
+            const version = queuedPolarVersion;
+            let update;
+            try {
+                update = renderPolarState(dateIndex, frameName);
+            } catch (error) {
+                isUpdating = false;
+                throw error;
+            }
+            update.then(function () {
+                isUpdating = false;
+                if (queuedPolarVersion !== version) {
+                    flushPolarUpdate();
+                }
+            }, function (error) {
+                isUpdating = false;
+                console.error("Interactive polar update failed:", error);
+                if (queuedPolarVersion !== version) {
+                    flushPolarUpdate();
+                }
+            });
+        });
+    }
+
+    function schedulePolarUpdate(dateIndex, frameName) {
+        queuedDateIndex = dateIndex;
+        queuedFrameName = frameName;
+        queuedPolarVersion = ++polarStateVersion;
+        flushPolarUpdate();
+    }
+
+    function togglePolarDepth(y) {
+        const nearestDepth = nearestPolarDepth(y);
+        if (nearestDepth === null) return null;
+        const selectedIndex = selectedDepths.indexOf(nearestDepth);
+        if (selectedIndex !== -1) {
+            if (selectedDepths.length === 1) return nearestDepth;
+            selectedDepths.splice(selectedIndex, 1);
+            selectionStatus.textContent = "";
+        } else {
+            if (selectedDepths.length >= maxSelectedDepths) {
+                selectedDepths.shift();
+                selectionStatus.textContent =
+                    "Oldest depth removed; maximum " + maxSelectedDepths + " selected.";
+            } else {
+                selectionStatus.textContent = "";
+            }
+            if (
+                !Object.prototype.hasOwnProperty.call(
+                    depthLegendVisibility,
+                    nearestDepth
+                )
+            ) {
+                depthLegendVisibility[nearestDepth] = true;
+            }
+            selectedDepths.push(nearestDepth);
+        }
+        syncDepthShapes();
+        schedulePolarUpdate(activeDateIndex, activeFrameName);
+        return nearestDepth;
+    }
+
+    function syncDepthShapes() {
+        const shapes = (gd.layout.shapes || []).filter(function (shape) {
+            return !String(shape.name || "").startsWith(shapePrefix);
+        });
+        selectedDepths.forEach(function (depthKey) {
+            const depth = Number(depthKey);
+            if (!Number.isFinite(depth)) return;
+            shapes.push({
+                type: "line",
+                xref: "x domain",
+                yref: "y",
+                x0: 0,
+                x1: 1,
+                y0: depth,
+                y1: depth,
+                line: {
+                    color: depthSelectionColors[depthKey],
+                    width: 1.5,
+                    dash: "dash"
+                },
+                name: shapePrefix + depthKey
+            });
+        });
+        Plotly.relayout(gd, {shapes: shapes, "yaxis2.autorange": true});
+    }
+
+    function clearDepths() {
+        selectedDepths = [];
+        selectionStatus.textContent = "";
+        syncDepthShapes();
+        schedulePolarUpdate(activeDateIndex, activeFrameName);
+    }
+
+    gd.on("plotly_legendclick", function (event) {
+        const traceIndex = event && event.curveNumber;
+        const depthKey = depthKeyByTraceIndex[traceIndex];
+        if (!depthKey) return;
+        const trace = gd.data[traceIndex];
+        const currentlyVisible =
+            trace.visible !== false && trace.visible !== "legendonly";
+        depthLegendVisibility[depthKey] = !currentlyVisible;
+    });
+
+    gd.on("plotly_legenddoubleclick", function () {
+        requestAnimationFrame(function () {
+            selectedDepthTraceIndices.forEach(function (traceIndex) {
+                const depthKey = depthKeyByTraceIndex[traceIndex];
+                if (!depthKey) return;
+                const trace = gd.data[traceIndex];
+                depthLegendVisibility[depthKey] =
+                    trace.visible !== false && trace.visible !== "legendonly";
+            });
+        });
+    });
+
+    let hoverFrameSerial = 0;
+    function showFrameHover(frameName) {
+        if (!frameName) return;
+        const frameDate = String(frameName).slice(0, 10);
+        const hoverPoints = [];
+        gd.data.forEach(function (trace, idx) {
+            if (
+                trace.visible === false ||
+                trace.visible === "legendonly" ||
+                trace.hoverinfo === "skip" ||
+                trace.xaxis !== "x2"
+            ) return;
+            const pointNumber = trace.x.findIndex(function (xVal) {
+                return String(xVal).slice(0, 10) === frameDate;
+            });
+            if (pointNumber !== -1) {
+                hoverPoints.push({curveNumber: idx, pointNumber: pointNumber});
+            }
+        });
+        if (hoverPoints.length) {
+            const frameSerial = ++hoverFrameSerial;
+            requestAnimationFrame(function () {
+                if (frameSerial !== hoverFrameSerial) return;
+                try {
+                    Plotly.Fx.hover(gd, hoverPoints, ["x2y2", "x2y3"]);
+                } catch (_) {
+                    // Rapid frame changes can invalidate hover points mid-update.
+                }
+            });
+        }
+    }
+
+    gd.on("plotly_animatingframe", function (event) {
+        const frameName = event && (
+            event.name || (event.frame && event.frame.name)
+        );
+        if (!frameName) return;
+        activeFrameName = frameName;
+        let dateIndex = polarDates.indexOf(frameName);
+        if (dateIndex === -1) {
+            const frameDate = String(frameName).slice(0, 10);
+            dateIndex = polarDates.findIndex(function (date) {
+                return date.slice(0, 10) === frameDate;
+            });
+        }
+        if (dateIndex !== -1) {
+            activeDateIndex = dateIndex;
+            schedulePolarUpdate(dateIndex, frameName);
+        }
+        showFrameHover(frameName);
+    });
+
+    let pointerHoverMode = gd.layout.hovermode || "x";
+    gd.addEventListener("mousemove", function (event) {
+        const fullLayout = gd._fullLayout;
+        const xaxis2 = fullLayout && fullLayout.xaxis2;
+        if (!xaxis2 || !Number.isFinite(xaxis2._offset)) return;
+        const rect = gd.getBoundingClientRect();
+        const relX = event.clientX - rect.left;
+        const nextHoverMode = relX >= xaxis2._offset ? "x" : "y";
+        if (nextHoverMode === pointerHoverMode) return;
+        pointerHoverMode = nextHoverMode;
+        Plotly.relayout(gd, {hovermode: nextHoverMode});
+    });
+
+    gd.addEventListener("click", function (event) {
+        const fullLayout = gd._fullLayout;
+        if (!fullLayout || !fullLayout.xaxis || !fullLayout.yaxis) return;
+        const rect = gd.getBoundingClientRect();
+        const relX = event.clientX - rect.left;
+        const relY = event.clientY - rect.top;
+
+        const xaxis2 = fullLayout.xaxis2;
+        const yaxis2 = fullLayout.yaxis2;
+        const yaxis3 = fullLayout.yaxis3;
+        if (xaxis2 && yaxis2) {
+            const insideXaxis2 =
+                relX >= xaxis2._offset &&
+                relX <= xaxis2._offset + xaxis2._length;
+            const insideTimePlot =
+                (relY >= yaxis2._offset &&
+                    relY <= yaxis2._offset + yaxis2._length) ||
+                (yaxis3 &&
+                    relY >= yaxis3._offset &&
+                    relY <= yaxis3._offset + yaxis3._length);
+            if (insideXaxis2 && insideTimePlot) {
+                const clickedDate = xaxis2.p2d(relX - xaxis2._offset);
+                const clickedMillis = new Date(clickedDate).getTime();
+                if (!Number.isFinite(clickedMillis)) return;
+                const frames =
+                    (gd._transitionData && gd._transitionData._frames) || [];
+                let closestFrame = null;
+                let closestDistance = Infinity;
+                frames.forEach(function (frame) {
+                    const frameMillis = new Date(frame.name).getTime();
+                    const distance = Math.abs(frameMillis - clickedMillis);
+                    if (Number.isFinite(distance) && distance < closestDistance) {
+                        closestFrame = frame;
+                        closestDistance = distance;
+                    }
+                });
+                if (closestFrame) {
+                    Plotly.animate(gd, [closestFrame.name], {
+                        mode: "immediate",
+                        frame: {duration: 0, redraw: true},
+                        transition: {duration: 0}
+                    });
+                }
+                return;
+            }
+        }
+
+        const xaxis = fullLayout.xaxis;
+        const yaxis = fullLayout.yaxis;
+        if (
+            relX < xaxis._offset ||
+            relX > xaxis._offset + xaxis._length ||
+            relY < yaxis._offset ||
+            relY > yaxis._offset + yaxis._length
+        ) return;
+        const depth = yaxis.p2d(relY - yaxis._offset);
+        if (!Number.isFinite(depth)) return;
+        togglePolarDepth(depth);
+    });
+
+    gd.on("plotly_buttonclicked", function (event) {
+        if (event.button && event.button.label === "Clear depths") clearDepths();
+    });
+
+    schedulePolarUpdate(activeDateIndex, activeFrameName);
+})();
+
+                        })                };            </script>        </div>
+</body>
+</html>
