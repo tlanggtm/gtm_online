@@ -325,6 +325,47 @@ ul.task-list li input[type="checkbox"] {
       text-decoration: underline;
   }
 
+  .plotly-preview-container {
+      position: relative;
+      width: 100%;
+      max-width: 1500px;
+      margin: 0 auto;
+      overflow-x: hidden;
+  }
+  .plotly-preview-container iframe {
+      display: block;
+      width: 100%;
+      height: 960px;
+      border: 0;
+  }
+
+  #quarto-document-content {
+      min-width: 0;
+  }
+  .custom-toc-search {
+      box-sizing: border-box;
+      width: 100%;
+      margin: 0.25rem 0 0.5rem;
+      padding: 0.4rem 0.55rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #ffffff;
+      font: inherit;
+      font-size: 0.85rem;
+  }
+  #quarto-margin-sidebar nav#TOC > ul,
+  #quarto-margin-sidebar nav[role="doc-toc"] > ul {
+      max-height: calc(100vh - 14rem);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 4px;
+  }
+  .homepage-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+  }
+
   .dynamic-tab-nav { display: flex; gap: 8px; border-bottom: 2px solid #e9ecef; margin-bottom: 25px; padding-bottom: 2px; }
   .dynamic-tab-btn { background: none; border: 1px solid transparent; border-bottom: none; padding: 10px 20px; cursor: pointer; font-weight: 600; color: #5c636a; border-radius: 4px 4px 0 0; font-family: Verdana, sans-serif; transition: all 0.2s ease; }
   .dynamic-tab-btn:hover { background-color: #f4f5f7; color: #2b5c8f; }
@@ -383,6 +424,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <!-- ⚠️ Global System Notice Banner Panel -->
+<div class="homepage-container">
 <div class="portal-global-alert " id="globalPortalAlert">
     <div class="portal-alert-content">
         <span>⚠️ <strong>Upozornenie: Prebehlo kvartálne meranie. Výsledky GTM and ich analýzy sú na tento portál postupne dopĺňané. </strong></span>
@@ -406,10 +448,10 @@ ul.task-list li input[type="checkbox"] {
             <div class="portal-bar-row">
                 <div class="portal-bar-info">
                     <span>📉 Objekty GTM analyzované na tomto portáli</span>
-                    <strong class="count-animate" data-target="191">0</strong>
+                    <strong class="count-animate" data-target="3">0</strong>
                 </div>
                 <div class="portal-bar-track">
-                    <div class="portal-bar-fill GTM-fill" style="width: 0%;" data-width="100%"></div>
+                    <div class="portal-bar-fill GTM-fill" style="width: 0%;" data-width="10%"></div>
                 </div>
             </div>
             <!-- <div class="portal-bar-row">
@@ -434,10 +476,10 @@ ul.task-list li input[type="checkbox"] {
             <div class="portal-bar-row d-none"> <!-- This bar will now be completely hidden -->
                 <div class="portal-bar-info">
                     <span>📉 Analýza meraní inklinometrie</span>
-                    <strong class="count-animate" data-target="190">0</strong>
+                    <strong class="count-animate" data-target="3">0</strong>
                 </div>
                 <div class="portal-bar-track">
-                    <div class="portal-bar-fill ink-fill" style="width: 0%;" data-width="100%"></div>
+                    <div class="portal-bar-fill ink-fill" style="width: 0%;" data-width="10%"></div>
                 </div>
             </div>
             <div class="portal-bar-row  d-none"> <!-- This bar will now be completely hidden -->
@@ -452,10 +494,10 @@ ul.task-list li input[type="checkbox"] {
             <div class="portal-bar-row d-none"> <!-- This bar will now be completely hidden -->
                 <div class="portal-bar-info">
                     <span>⚙️ Analýza meraní dynamometrie</span>
-                    <strong class="count-animate" data-target="1">0</strong>
+                    <strong class="count-animate" data-target="0">0</strong>
                 </div>
                 <div class="portal-bar-track">
-                    <div class="portal-bar-fill dyn-fill" style="width: 0%;" data-width="3%"></div>
+                    <div class="portal-bar-fill dyn-fill" style="width: 0%;" data-width="5%"></div>
                 </div>
             </div>
         </div>
@@ -469,7 +511,7 @@ ul.task-list li input[type="checkbox"] {
             </div>
             <div class="portal-metric-item portal-metric-right">
                 <span class="portal-metric-label">⏱️ Status dát GTM</span>
-                <span class="portal-metric-value">Posledná aktualizácia dát: 21. október 2026, 17:06</span>
+                <span class="portal-metric-value">Posledná aktualizácia dát: 19. október 2026, 22:10</span>
             </div>
         </div>
     </div>
@@ -482,6 +524,15 @@ ul.task-list li input[type="checkbox"] {
 
 <div class="portal-grid-container">
     
+        <div class="portal-nav-card" onclick="window.location.href='staged_data/interaktivna_analyza/staged_master.html'">
+            <div class="portal-card-icon"> 📊 </div>
+            <div class="portal-card-body">
+                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">interaktivna_analyza <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Analýza výsledkov meraní objektov GTM</span></h3>
+                <p class="portal-card-text">Interaktívne zobrazenie výsledkov geotechnického monitoringu: inklinometria, dynamometria.</p>
+                <span class="portal-card-link">Zobraziť analýzu →</span>
+            </div>
+        </div>
+        
         <div class="portal-nav-card" onclick="window.location.href='staged_data/vyhodnotenie_VS/staged_master.html'">
             <div class="portal-card-icon"> 📉 </div>
             <div class="portal-card-body">
@@ -496,96 +547,6 @@ ul.task-list li input[type="checkbox"] {
             <div class="portal-card-body">
                 <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">likavka <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Zosuvné územie Likavka v km 6,875 – 7,200</span></h3>
                 <p class="portal-card-text">Výsledky geotechnického monitoringu: inklinometria, geodézia, dynamometria.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/PS 6/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">PS 6 <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Pilótová stena 6, časť objektu SO 101-00(2) F.II.A</span></h3>
-                <p class="portal-card-text">Analýza stability, merania dynamometrie kotiev a vizualizácie časových záznamov deformácií.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/tunel/staged_master.html'">
-            <div class="portal-card-icon">🏛️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">tunel <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Tunel Čebrať</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/tryskovka/staged_master.html'">
-            <div class="portal-card-icon">⚙️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">tryskovka <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Trysková injektáž</span></h3>
-                <p class="portal-card-text">Analýza a vizualizácia časových záznamov priebehu realizácie tryskovej injektáže.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 237-00/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 237-00 <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Objekt 237-00 Zárubný múr (km 6,260 – 6,400)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(4) LA1/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(4) LA1 <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenia 101-00(4) vetva LA1 (km 6,050 – 7,000)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(4) LB1/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(4) LB1 <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenia 101-00(4) v km 6.050-7.000 vetva LB1 (km 6,875 – 7,200)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(2) A/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(2) A <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenie 101-00(2) časť A (km 6,875 - 7,200)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(2) D/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(2) D <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenia 101-00(2) časť D (km 9,000 – 9,800)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(2) G/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(2) G <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenia 101-00(2) časť G (km 12,309 – 12,910)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
-                <span class="portal-card-link">Zobraziť analýzu →</span>
-            </div>
-        </div>
-        
-        <div class="portal-nav-card" onclick="window.location.href='staged_data/SO 101-00(2) H/staged_master.html'">
-            <div class="portal-card-icon">✔️</div>
-            <div class="portal-card-body">
-                <h3 class="portal-nav-card-title anchored" style="margin:0 0 6px 0 !important; font-size:1.25rem !important; font-weight:700 !important; color:#2d3748; font-family:Verdana,sans-serif;">SO 101-00(2) H <span style="font-weight:400; font-size:0.95rem; color:#718096; display:block; margin-top:4px;">Stabilitné opatrenia 101-00(2) časť H (km 14,875 – 15,025)</span></h3>
-                <p class="portal-card-text">Výsledky meraní a vyhodnotenie geotechnického monitoringu pre daný stavebný objekt.</p>
                 <span class="portal-card-link">Zobraziť analýzu →</span>
             </div>
         </div>
@@ -673,6 +634,7 @@ document.addEventListener("DOMContentLoaded", function() {
 });
 
 </script>
+</div>
 
 
 
@@ -1108,7 +1070,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <p>Výsledky a Analýza Geotechnického monitoringu</p>
 </div>
     <div class="nav-footer-right">
-<p>Vytvoril: Ing. Tibor Lang | <a href="mailto:gtm@prolang.sk">gtm@prolang.sk</a> | 21.10.2026 17:29</p>
+<p>Vytvoril: Ing. Tibor Lang | <a href="mailto:gtm@prolang.sk">gtm@prolang.sk</a> | 03.12.2026 13:35</p>
 </div>
   </div>
 </footer>
@@ -1266,20 +1228,34 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 //   titleBlock.after(navContainer);
 // });
 document.addEventListener("DOMContentLoaded", function() {
+  const body = document.body;
+  body.classList.toggle(
+    "plotly-full-window",
+    Boolean(document.querySelector(".plotly-preview-container"))
+  );
+
   const titleBlock = document.querySelector('.quarto-title-block');
   if (!titleBlock) return;
   const sections = Array.from(document.querySelectorAll('main > section.level2'));
   if (sections.length === 0) return;
   const tocContainer = document.querySelector('nav[role="doc-toc"]') || document.querySelector('#TOC');
   if (!tocContainer) return;
-  const firstSectionId = sections.length > 0 ? sections[0].id : 'úvod';
   
   function rebuildRightTOC(activeSection) {
+    const previousFilter =
+      tocContainer.querySelector(".custom-toc-search")?.value || "";
     tocContainer.innerHTML = '';
+
     const tocHeader = document.createElement('h2');
     tocHeader.id = 'toc-title';
     tocHeader.textContent = 'Na tejto stránke';
-    tocContainer.appendChild(tocHeader);
+
+    const searchInput = document.createElement("input");
+    searchInput.type = "search";
+    searchInput.className = "custom-toc-search";
+    searchInput.setAttribute("aria-label", "Vyhľadať merací prístroj");
+    searchInput.placeholder = "🔍 Hľadať prístroj...";
+    searchInput.value = previousFilter;
     
     const subHeaders = activeSection.querySelectorAll('h3, h4');
     const ul = document.createElement('ul');
@@ -1334,16 +1310,41 @@ document.addEventListener("DOMContentLoaded", function() {
       });
     }
 
+    function filterTocItems() {
+      const filterText = searchInput.value.trim().toLocaleLowerCase();
+      tocContainer.querySelectorAll("li").forEach((item) => {
+        const matches =
+          filterText.length === 0 ||
+          item.textContent.toLocaleLowerCase().includes(filterText);
+
+        if (!matches) {
+          if (!Object.prototype.hasOwnProperty.call(item.dataset, "searchDisplay")) {
+            item.dataset.searchDisplay = item.style.display;
+          }
+          item.style.display = "none";
+        } else if (Object.prototype.hasOwnProperty.call(item.dataset, "searchDisplay")) {
+          item.style.display = item.dataset.searchDisplay;
+          delete item.dataset.searchDisplay;
+        }
+      });
+    }
+
+    searchInput.addEventListener("input", filterTocItems);
+
+    tocContainer.appendChild(searchInput);
+    tocContainer.appendChild(tocHeader);
     tocContainer.appendChild(ul);
+    filterTocItems();
     
     const divider = document.createElement('div');
     divider.className = 'toc-back-divider';
+
     tocContainer.appendChild(divider);
 
     const backLink = document.createElement('a');
     backLink.className = 'toc-back-link';
     backLink.setAttribute('href', '#' + activeSection.id);
-    backLink.innerHTML = '⬆️ Hore';
+    backLink.textContent = '⬆️ Hore';
     backLink.addEventListener('click', (e) => {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1417,6 +1418,7 @@ document.addEventListener("DOMContentLoaded", function() {
     if (sectionId.includes('_dyn') || sectionId === 'dynamometria') tabButtonMap['dyn'] = { btn, section };
     if (sectionId.includes('_geo') || sectionId === 'geodezia')     tabButtonMap['geo'] = { btn, section };
     if (sectionId.includes('_pic') || sectionId === 'fotodokumentacia') tabButtonMap['pic'] = { btn, section };
+    if (sectionId.includes('_act')) tabButtonMap['act'] = { btn, section };
     if (sectionId === 'uvod')                                       tabButtonMap['uvod'] = { btn, section };
 
     if (idx === 0) {
@@ -1462,6 +1464,11 @@ document.addEventListener("DOMContentLoaded", function() {
       categoryKey = 'geo';
     } else if (initialHash.includes('_PIC') || initialHash.includes('FOTODOKUMENTACIA')) {
       categoryKey = 'pic';
+    }
+    if (!categoryKey && tabButtonMap['act']) {
+      categoryKey = 'act';
+    } else if (categoryKey && !tabButtonMap[categoryKey] && tabButtonMap['act']) {
+      categoryKey = 'act';
     }
 
     // Force open matched section and trigger instant scroll placement
