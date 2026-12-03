@@ -1,0 +1,677 @@
+<html>
+<head><meta charset="utf-8" />
+<style>
+.js-plotly-plot .hoverlayer g.axistext[data-axid="x"] { display: none !important; }
+.js-plotly-plot .hoverlayer,
+.js-plotly-plot .hoverlayer .hovertext {
+    transition: none !important;
+    animation: none !important;
+}
+.plotly-preview-container {
+    position: relative;
+    width: 1500px;
+    margin: 0 auto;
+}
+.plotly-depth-summary {
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 10;
+    margin: 0;
+    padding: 0 4px;
+    font: 10px Arial, sans-serif;
+}
+.plotly-depth-summary table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.plotly-depth-summary caption {
+    padding: 5px;
+    color: #526170;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: left;
+}
+.plotly-depth-summary th,
+.plotly-depth-summary td {
+    border-bottom: 1px solid #e1e6ed;
+    padding: 5px 7px;
+    font-size: 9px;
+    text-align: center;
+    white-space: nowrap;
+}
+.plotly-depth-summary th:first-child,
+.plotly-depth-summary td:first-child {
+    width: 26px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+.plotly-depth-summary th:last-child,
+.plotly-depth-summary td:last-child {
+    width: 105px;
+}
+.plotly-depth-summary th {
+    background: #e9eef5;
+    color: #263238;
+    font-weight: 600;
+}
+.plotly-depth-summary .depth-color-swatch {
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    vertical-align: middle;
+}
+.plotly-depth-summary .selection-status {
+    min-height: 16px;
+    padding-top: 3px;
+    color: #8a4b08;
+    text-align: right;
+}
+</style>
+
+</head>
+<body>
+    <div>                        <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>                <div id="plotly_IVS-171" class="plotly-graph-div" style="height:900px; width:1500px;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("plotly_IVS-171")) {                    Plotly.newPlot(                        "plotly_IVS-171",                        [{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2025-08-14","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2025-09-15","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAACamZmZmZm5PwAAAAAAAAAAmpmZmZmZub+amZmZmZm5v5qZmZmZmbk\u002fC2P\u002fURgawr8LY\u002f9RGBrCv5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2025-10-14","showlegend":false,"x":{"dtype":"f8","bdata":"C2P\u002fURgawj+amZmZmZnJPzMzMzMzM9M\u002fD0lIYhM91D8PSUhiEz3UP5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5vwtj\u002f1EYGsK\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2025-11-17","showlegend":false,"x":{"dtype":"f8","bdata":"mpmZmZmZyT8zMzMzMzPTPw9JSGITPdQ\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8LY\u002f9RGBrSPwtj\u002f1EYGtI\u002fC2P\u002fURgawj8LY\u002f9RGBrCPwtj\u002f1EYGsI\u002fmpmZmZmZuT+amZmZmZm5v5qZmZmZmbm\u002fmpmZmZmZub+amZmZmZm5v5qZmZmZmbm\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGtK\u002fC2P\u002fURga0r8LY\u002f9RGBrSv9rtv8Uln8y\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"rgba(150,150,150,0.35)","width":1},"mode":"lines","name":"Resultant 2025-12-15","showlegend":false,"x":{"dtype":"f8","bdata":"mpmZmZmZuT+PFP96JCfbP5DhTdBVE9c\u002fpuF\u002f10tj2j+m4X\u002fXS2PaPw9JSGITPdQ\u002fD0lIYhM91D8PSUhiEz3UP9rtv8Uln8w\u002f2u2\u002fxSWfzD\u002fa7b\u002fFJZ\u002fMP5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5Pwtj\u002f1EYGsK\u002fmpmZmZmZub+amZmZmZm5v5qZmZmZmbm\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMv9rtv8Uln8y\u002f2u2\u002fxSWfzL+Q4U3QVRPXvwtj\u002f1EYGtK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"customdata":[[-13.0,0.1,0.0,0.0],[-12.5,0.3,-0.3,-0.16071428571428573],[-12.0,0.31622776601683794,-0.30000000000000004,-0.16071428571428575],[-11.5,0.447213595499958,0.30000000000000004,0.16071428571428575],[-11.0,0.447213595499958,0.30000000000000004,0.16071428571428575],[-10.5,0.31622776601683794,0.2,0.10714285714285715],[-10.0,0.2,-0.1414213562373095,-0.0757614408414158],[-9.5,0.31622776601683794,0.2,0.10714285714285715],[-9.0,0.223606797749979,0.2,0.10714285714285715],[-8.5,0.2,-0.1,-0.053571428571428575],[-8.0,0.2,-0.1,-0.053571428571428575],[-7.5,0.1,0.0,0.0],[-7.0,0.1,0.0,0.0],[-6.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-6.0,-0.14142135623730953,0.0,0.0],[-5.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-5.0,-0.14142135623730953,-0.1,-0.053571428571428575],[-4.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-4.0,-0.1,0.1,0.053571428571428575],[-3.5,-0.14142135623730953,0.1,0.053571428571428575],[-3.0,-0.14142135623730953,0.1,0.053571428571428575],[-2.5,-0.14142135623730953,0.1,0.053571428571428575],[-2.0,-0.223606797749979,0.19999999999999998,0.10714285714285714],[-1.5,-0.14142135623730953,0.316227766016838,0.16940773179473465],[-1.0,-0.14142135623730953,0.2,0.10714285714285715],[-0.5,0.1,0.316227766016838,0.16940773179473465]],"hovertemplate":"Hl. %{customdata[0]:.1f} m\u003cbr\u003eR %{customdata[1]:.1f} mm\u003cbr\u003e\u0394 %{customdata[2]:.1f} mm\u003cbr\u003e\u03bd %{customdata[3]:.1f} mm\u002fmes.\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"black","width":3},"mode":"lines","name":"Deform\u00e1cia","showlegend":false,"x":{"dtype":"f8","bdata":"mpmZmZmZuT8zMzMzMzPTPw9JSGITPdQ\u002f2u2\u002fxSWf3D\u002fa7b\u002fFJZ\u002fcPw9JSGITPdQ\u002fmpmZmZmZyT8PSUhiEz3UP9rtv8Uln8w\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fmpmZmZmZub8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit","x":[],"y":[],"type":"scatter","xaxis":"x","yaxis":"y"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_0","line":{"color":"hsl(7.7, 65%, 45%)","width":2},"mode":"lines","name":"Hl. -11.0 m","showlegend":true,"visible":true,"x":["2025-08-14T00:00:00.000000000","2025-09-15T00:00:00.000000000","2025-10-14T00:00:00.000000000","2025-11-17T00:00:00.000000000","2025-12-15T00:00:00.000000000","2026-02-09T00:00:00.000000000"],"y":[0.0,-0.1,0.32,0.36,0.41,0.45],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_1","line":{"color":"#1f77b4","width":2},"mode":"lines","name":"Selected depth slot 2","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_2","line":{"color":"#2ca02c","width":2},"mode":"lines","name":"Selected depth slot 3","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_3","line":{"color":"#ff7f0e","width":2},"mode":"lines","name":"Selected depth slot 4","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"connectgaps":false,"hovertemplate":"%{y:.1f} mm","legendgroup":"selected_depth_slot_4","line":{"color":"#9467bd","width":2},"mode":"lines","name":"Selected depth slot 5","showlegend":false,"visible":false,"x":[],"y":[],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","line":{"color":"#555555","dash":"dot","width":1},"mode":"lines","name":"Selected date","showlegend":false,"x":["2026-02-09T00:00:00","2026-02-09T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter","xaxis":"x2","yaxis":"y2"},{"hoverinfo":"skip","marker":{"color":["hsl(7.7, 65%, 45%)"],"line":{"color":"white","width":1.5},"size":10},"mode":"markers","name":"Selected depths","showlegend":false,"x":[0.45],"y":[-11.0],"type":"scatter","xaxis":"x","yaxis":"y"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_0","line":{"color":"hsl(7.7, 65%, 45%)","width":1.5},"mode":"lines","name":"History slot 1","opacity":0.35,"r":[0.0,0.1,0.32,0.36,0.41],"showlegend":false,"theta":[229.0,49.0,210.57,195.31,243.04],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_0","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 1","r":[0,0.41],"showlegend":false,"theta":[0,243.04],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"hsl(7.7, 65%, 45%)","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 1","r":[0.45],"showlegend":false,"theta":[202.43],"visible":true,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 1","r":[0.1,0.41,0.1,0.32,0.3],"showlegend":false,"theta":[49.0,214.96,139.0,300.57,139.0],"visible":true,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"hsl(7.7, 65%, 45%)","width":3},"marker":{"color":"hsl(7.7, 65%, 45%)","size":8},"mode":"lines+markers","name":"Increment slot 1","r":[0,0.3],"showlegend":false,"theta":[0,139.0],"visible":true,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 1","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_1","line":{"color":"#1f77b4","width":1.5},"mode":"lines","name":"History slot 2","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_1","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#1f77b4","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#1f77b4","width":3},"marker":{"color":"#1f77b4","size":8},"mode":"lines+markers","name":"Increment slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 2","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_2","line":{"color":"#2ca02c","width":1.5},"mode":"lines","name":"History slot 3","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_2","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#2ca02c","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#2ca02c","width":3},"marker":{"color":"#2ca02c","size":8},"mode":"lines+markers","name":"Increment slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 3","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_3","line":{"color":"#ff7f0e","width":1.5},"mode":"lines","name":"History slot 4","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_3","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#ff7f0e","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#ff7f0e","width":3},"marker":{"color":"#ff7f0e","size":8},"mode":"lines+markers","name":"Increment slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 4","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_4","line":{"color":"#9467bd","width":1.5},"mode":"lines","name":"History slot 5","opacity":0.35,"r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","legendgroup":"selected_depth_slot_4","line":{"color":"rgba(130,130,130,0.85)","width":2},"mode":"lines","name":"Previous resultant slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hovertemplate":"Az %{theta:.1f}\u00b0\u003cbr\u003eR %{r:.1f} mm\u003cextra\u003e\u003c\u002fextra\u003e","marker":{"color":"#9467bd","line":{"color":"white","width":1.5},"size":11},"mode":"markers","name":"Current resultant slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"},{"hoverinfo":"skip","line":{"color":"rgba(130,130,130,0.45)","width":1.5},"marker":{"color":"rgba(130,130,130,0.45)","size":4},"mode":"lines+markers","name":"Increment history slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hovertemplate":"\u03c2 %{theta:.1f}\u00b0\u003cbr\u003e\u0394 %{r:.2f} mm\u003cextra\u003e\u003c\u002fextra\u003e","line":{"color":"#9467bd","width":3},"marker":{"color":"#9467bd","size":8},"mode":"lines+markers","name":"Increment slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar2"},{"hoverinfo":"skip","line":{"color":"blue","dash":"dash","width":1.5},"mode":"lines","name":"Limit slot 5","r":[],"showlegend":false,"theta":[],"visible":false,"type":"scatterpolar","subplot":"polar"}],                        {"template":{"data":{"barpolar":[{"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"white","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"#C8D4E3","linecolor":"#C8D4E3","minorgridcolor":"#C8D4E3","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scattermap":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermap"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"white","showlakes":true,"showland":true,"subunitcolor":"#C8D4E3"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"white","polar":{"angularaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""},"bgcolor":"white","radialaxis":{"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"yaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"},"zaxis":{"backgroundcolor":"white","gridcolor":"#DFE8F3","gridwidth":2,"linecolor":"#EBF0F8","showbackground":true,"ticks":"","zerolinecolor":"#EBF0F8"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"baxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""},"bgcolor":"white","caxis":{"gridcolor":"#DFE8F3","linecolor":"#A2B1C6","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"#EBF0F8","linecolor":"#EBF0F8","ticks":"","title":{"standoff":15},"zerolinecolor":"#EBF0F8","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.21],"title":{"text":"Resultant [mm]"},"range":[-1,1],"showspikes":false,"hoverformat":".1f"},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Depth [m]"},"range":[-13.0,0]},"xaxis2":{"anchor":"y2","domain":[0.2712,0.6759999999999999],"title":{"text":"Date"},"showticklabels":true,"showspikes":true,"spikemode":"across","spikesnap":"data","spikethickness":1,"hoverformat":"%d.%m.%Y"},"yaxis2":{"anchor":"x2","domain":[0.54,1.0],"title":{"text":"Deformation [mm]"}},"polar":{"domain":{"x":[0.69,0.99],"y":[0.66,0.98]},"angularaxis":{"direction":"clockwise","rotation":90,"tickmode":"array","tickvals":[0,90,180,270],"ticktext":["Sever\u003cbr\u003e0"]},"radialaxis":{"range":[0,0.4695742752749559]}},"polar2":{"domain":{"x":[0.69,0.99],"y":[0.3,0.58]},"angularaxis":{"direction":"clockwise","rotation":90,"tickmode":"array","tickvals":[0,90,180,270],"ticktext":["Sever\u003cbr\u003e0"]},"radialaxis":{"range":[0,0.5535]}},"annotations":[{"font":{"size":16},"showarrow":false,"text":"Deformation vs. Depth","x":0.0,"xanchor":"left","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Deformation vs. Date","x":0.27,"xanchor":"left","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Azimuth","x":0.69,"xanchor":"left","xref":"paper","y":0.99,"yanchor":"bottom","yref":"paper"},{"font":{"size":16},"showarrow":false,"text":"Increment","x":0.69,"xanchor":"left","xref":"paper","y":0.6,"yanchor":"bottom","yref":"paper"}],"transition":{"duration":0},"legend":{"orientation":"v","x":0.65,"xanchor":"left","y":1.0,"yanchor":"top","groupclick":"togglegroup"},"margin":{"l":70,"r":140,"t":85,"b":110},"title":{"text":"IVS-171 \u2014 09.02.2026"},"meta":{"div_id":"plotly_IVS-171","selected_depth_trace_indices":[7,8,9,10,11],"frame_anchor_arrows":{"2025-08-14T00:00:00":[],"2025-09-15T00:00:00":[],"2025-10-14T00:00:00":[],"2025-11-17T00:00:00":[],"2025-12-15T00:00:00":[],"2026-02-09T00:00:00":[]},"base_annotation_count":4,"polar_data":{"dates":["2025-08-14T00:00:00","2025-09-15T00:00:00","2025-10-14T00:00:00","2025-11-17T00:00:00","2025-12-15T00:00:00","2026-02-09T00:00:00"],"depths":["-0.5","-1.0","-1.5","-2.0","-2.5","-3.0","-3.5","-4.0","-4.5","-5.0","-5.5","-6.0","-6.5","-7.0","-7.5","-8.0","-8.5","-9.0","-9.5","-10.0","-10.5","-11.0","-11.5","-12.0","-12.5","-13.0"],"by_depth":{"-0.5":{"resultant":[0.0,0.0,0.1,0.1,-0.22,0.1],"r":[0.0,0.0,0.1,0.1,0.22,0.1],"theta":[229.0,229.0,139.0,139.0,112.43,319.0],"delta":[null,0.0,0.1,0.0,0.14,0.32],"sigma":[null,0.0,139.0,0.0,94.0,300.57],"nu":[0.0,0.0,0.1,0.0,0.15,0.17],"nu_prev":[null,0.0,0.0,0.1,0.0,0.15]},"-1.0":{"resultant":[0.0,0.0,-0.14,-0.14,-0.14,-0.14],"r":[0.0,0.0,0.14,0.14,0.14,0.14],"theta":[229.0,229.0,94.0,94.0,94.0,4.0],"delta":[null,0.0,0.14,0.0,0.0,0.2],"sigma":[null,0.0,94.0,0.0,0.0,319.0],"nu":[0.0,0.0,0.15,0.0,0.0,0.11],"nu_prev":[null,0.0,0.0,0.15,0.0,0.0]},"-1.5":{"resultant":[0.0,0.1,-0.14,-0.22,-0.28,-0.14],"r":[0.0,0.1,0.14,0.22,0.28,0.14],"theta":[229.0,319.0,94.0,75.57,94.0,4.0],"delta":[null,0.1,0.22,0.1,0.1,0.32],"sigma":[null,319.0,112.43,49.0,139.0,300.57],"nu":[0.0,0.09,0.23,0.09,0.11,0.17],"nu_prev":[null,0.0,0.09,0.23,0.09,0.11]},"-2.0":{"resultant":[0.0,0.0,-0.14,-0.28,-0.36,-0.22],"r":[0.0,0.0,0.14,0.28,0.36,0.22],"theta":[229.0,229.0,94.0,94.0,105.31,75.57],"delta":[null,0.0,0.14,0.14,0.1,0.2],"sigma":[null,0.0,94.0,94.0,139.0,319.0],"nu":[0.0,0.0,0.15,0.12,0.11,0.11],"nu_prev":[null,0.0,0.0,0.15,0.12,0.11]},"-2.5":{"resultant":[0.0,0.0,-0.14,-0.28,-0.22,-0.14],"r":[0.0,0.0,0.14,0.28,0.22,0.14],"theta":[229.0,229.0,94.0,94.0,112.43,94.0],"delta":[null,0.0,0.14,0.14,0.1,0.1],"sigma":[null,0.0,94.0,94.0,229.0,319.0],"nu":[0.0,0.0,0.15,0.12,0.11,0.05],"nu_prev":[null,0.0,0.0,0.15,0.12,0.11]},"-3.0":{"resultant":[0.0,0.0,-0.14,-0.28,-0.22,-0.14],"r":[0.0,0.0,0.14,0.28,0.22,0.14],"theta":[229.0,229.0,94.0,94.0,112.43,94.0],"delta":[null,0.0,0.14,0.14,0.1,0.1],"sigma":[null,0.0,94.0,94.0,229.0,319.0],"nu":[0.0,0.0,0.15,0.12,0.11,0.05],"nu_prev":[null,0.0,0.0,0.15,0.12,0.11]},"-3.5":{"resultant":[0.0,0.1,-0.1,-0.14,-0.22,-0.14],"r":[0.0,0.1,0.1,0.14,0.22,0.14],"theta":[229.0,319.0,49.0,94.0,112.43,94.0],"delta":[null,0.1,0.14,0.1,0.1,0.1],"sigma":[null,319.0,94.0,139.0,139.0,319.0],"nu":[0.0,0.09,0.15,0.09,0.11,0.05],"nu_prev":[null,0.0,0.09,0.15,0.09,0.11]},"-4.0":{"resultant":[0.0,0.2,-0.14,-0.14,-0.14,-0.1],"r":[0.0,0.2,0.14,0.14,0.14,0.1],"theta":[229.0,319.0,4.0,94.0,94.0,49.0],"delta":[null,0.2,0.14,0.2,0.0,0.1],"sigma":[null,319.0,94.0,139.0,0.0,319.0],"nu":[0.0,0.19,0.15,0.18,0.0,0.05],"nu_prev":[null,0.0,0.19,0.15,0.18,0.0]},"-4.5":{"resultant":[0.0,0.2,-0.14,-0.1,-0.1,-0.14],"r":[0.0,0.2,0.14,0.1,0.1,0.14],"theta":[229.0,319.0,4.0,49.0,49.0,4.0],"delta":[null,0.2,0.14,0.1,0.0,0.1],"sigma":[null,319.0,94.0,139.0,0.0,319.0],"nu":[0.0,0.19,0.15,0.09,0.0,0.05],"nu_prev":[null,0.0,0.19,0.15,0.09,0.0]},"-5.0":{"resultant":[0.0,0.2,-0.22,-0.1,-0.1,-0.14],"r":[0.0,0.2,0.22,0.1,0.1,0.14],"theta":[229.0,319.0,345.57,49.0,49.0,4.0],"delta":[null,0.2,0.1,0.2,0.0,0.1],"sigma":[null,319.0,49.0,139.0,0.0,319.0],"nu":[0.0,0.19,0.1,0.18,0.0,0.05],"nu_prev":[null,0.0,0.19,0.1,0.18,0.0]},"-5.5":{"resultant":[0.0,0.2,-0.14,-0.1,-0.1,-0.14],"r":[0.0,0.2,0.14,0.1,0.1,0.14],"theta":[229.0,319.0,4.0,49.0,49.0,4.0],"delta":[null,0.2,0.14,0.1,0.0,0.1],"sigma":[null,319.0,94.0,139.0,0.0,319.0],"nu":[0.0,0.19,0.15,0.09,0.0,0.05],"nu_prev":[null,0.0,0.19,0.15,0.09,0.0]},"-6.0":{"resultant":[0.0,0.2,-0.14,-0.1,-0.14,-0.14],"r":[0.0,0.2,0.14,0.1,0.14,0.14],"theta":[229.0,319.0,4.0,49.0,4.0,4.0],"delta":[null,0.2,0.14,0.1,0.1,0.0],"sigma":[null,319.0,94.0,139.0,319.0,0.0],"nu":[0.0,0.19,0.15,0.09,0.11,0.0],"nu_prev":[null,0.0,0.19,0.15,0.09,0.11]},"-6.5":{"resultant":[0.0,0.1,-0.14,-0.1,0.1,-0.14],"r":[0.0,0.1,0.14,0.1,0.1,0.14],"theta":[229.0,319.0,4.0,49.0,319.0,4.0],"delta":[null,0.1,0.1,0.1,0.14,0.1],"sigma":[null,319.0,49.0,139.0,274.0,49.0],"nu":[0.0,0.09,0.1,0.09,0.15,0.05],"nu_prev":[null,0.0,0.09,0.1,0.09,0.15]},"-7.0":{"resultant":[0.0,0.1,0.1,0.1,0.1,0.1],"r":[0.0,0.1,0.1,0.1,0.1,0.1],"theta":[229.0,319.0,319.0,139.0,319.0,319.0],"delta":[null,0.1,0.0,0.2,0.2,0.0],"sigma":[null,319.0,0.0,139.0,319.0,0.0],"nu":[0.0,0.09,0.0,0.18,0.21,0.0],"nu_prev":[null,0.0,0.09,0.0,0.18,0.21]},"-7.5":{"resultant":[0.0,0.1,0.1,0.14,0.1,0.1],"r":[0.0,0.1,0.1,0.14,0.1,0.1],"theta":[229.0,319.0,229.0,184.0,229.0,229.0],"delta":[null,0.1,0.14,0.1,0.1,0.0],"sigma":[null,319.0,184.0,139.0,319.0,0.0],"nu":[0.0,0.09,0.15,0.09,0.11,0.0],"nu_prev":[null,0.0,0.09,0.15,0.09,0.11]},"-8.0":{"resultant":[0.0,0.1,0.1,0.14,0.22,0.2],"r":[0.0,0.1,0.1,0.14,0.22,0.2],"theta":[229.0,319.0,229.0,184.0,255.57,229.0],"delta":[null,0.1,0.14,0.1,0.22,0.1],"sigma":[null,319.0,184.0,139.0,292.43,139.0],"nu":[0.0,0.09,0.15,0.09,0.24,0.05],"nu_prev":[null,0.0,0.09,0.15,0.09,0.24]},"-8.5":{"resultant":[0.0,0.1,0.1,0.14,0.22,0.2],"r":[0.0,0.1,0.1,0.14,0.22,0.2],"theta":[229.0,319.0,229.0,184.0,255.57,229.0],"delta":[null,0.1,0.14,0.1,0.22,0.1],"sigma":[null,319.0,184.0,139.0,292.43,139.0],"nu":[0.0,0.09,0.15,0.09,0.24,0.05],"nu_prev":[null,0.0,0.09,0.15,0.09,0.24]},"-9.0":{"resultant":[0.0,0.1,0.1,0.28,0.22,0.22],"r":[0.0,0.1,0.1,0.28,0.22,0.22],"theta":[229.0,319.0,229.0,184.0,255.57,202.43],"delta":[null,0.1,0.14,0.22,0.3,0.2],"sigma":[null,319.0,184.0,165.57,319.0,139.0],"nu":[0.0,0.09,0.15,0.2,0.32,0.11],"nu_prev":[null,0.0,0.09,0.15,0.2,0.32]},"-9.5":{"resultant":[0.0,-0.14,0.2,0.28,0.32,0.32],"r":[0.0,0.14,0.2,0.28,0.32,0.32],"theta":[229.0,4.0,229.0,184.0,247.43,210.57],"delta":[null,0.14,0.32,0.2,0.32,0.2],"sigma":[null,4.0,210.57,139.0,300.57,139.0],"nu":[0.0,0.13,0.33,0.18,0.34,0.11],"nu_prev":[null,0.0,0.13,0.33,0.18,0.34]},"-10.0":{"resultant":[0.0,-0.14,0.2,0.22,0.32,0.2],"r":[0.0,0.14,0.2,0.22,0.32,0.2],"theta":[229.0,4.0,229.0,202.43,247.43,229.0],"delta":[null,0.14,0.32,0.1,0.22,0.14],"sigma":[null,4.0,210.57,139.0,292.43,94.0],"nu":[0.0,0.13,0.33,0.09,0.24,0.08],"nu_prev":[null,0.0,0.13,0.33,0.09,0.24]},"-10.5":{"resultant":[0.0,0.1,0.2,0.28,0.32,0.32],"r":[0.0,0.1,0.2,0.28,0.32,0.32],"theta":[229.0,319.0,229.0,184.0,247.43,210.57],"delta":[null,0.1,0.22,0.2,0.32,0.2],"sigma":[null,319.0,202.43,139.0,300.57,139.0],"nu":[0.0,0.09,0.23,0.18,0.34,0.11],"nu_prev":[null,0.0,0.09,0.23,0.18,0.34]},"-11.0":{"resultant":[0.0,-0.1,0.32,0.36,0.41,0.45],"r":[0.0,0.1,0.32,0.36,0.41,0.45],"theta":[229.0,49.0,210.57,195.31,243.04,202.43],"delta":[null,0.1,0.41,0.1,0.32,0.3],"sigma":[null,49.0,214.96,139.0,300.57,139.0],"nu":[0.0,0.09,0.43,0.09,0.34,0.16],"nu_prev":[null,0.0,0.09,0.43,0.09,0.34]},"-11.5":{"resultant":[0.0,-0.1,0.32,0.36,0.41,0.45],"r":[0.0,0.1,0.32,0.36,0.41,0.45],"theta":[229.0,49.0,210.57,195.31,243.04,202.43],"delta":[null,0.1,0.41,0.1,0.32,0.3],"sigma":[null,49.0,214.96,139.0,300.57,139.0],"nu":[0.0,0.09,0.43,0.09,0.34,0.16],"nu_prev":[null,0.0,0.09,0.43,0.09,0.34]},"-12.0":{"resultant":[0.0,0.0,0.3,0.32,0.36,0.32],"r":[0.0,0.0,0.3,0.32,0.36,0.32],"theta":[229.0,229.0,229.0,210.57,262.69,210.57],"delta":[null,0.0,0.3,0.1,0.3,0.3],"sigma":[null,0.0,229.0,139.0,319.0,139.0],"nu":[0.0,0.0,0.31,0.09,0.32,0.16],"nu_prev":[null,0.0,0.0,0.31,0.09,0.32]},"-12.5":{"resultant":[0.0,0.1,0.2,0.3,0.42,0.3],"r":[0.0,0.1,0.2,0.3,0.42,0.3],"theta":[229.0,319.0,229.0,229.0,274.0,229.0],"delta":[null,0.1,0.22,0.1,0.3,0.3],"sigma":[null,319.0,202.43,229.0,319.0,139.0],"nu":[0.0,0.09,0.23,0.09,0.32,0.16],"nu_prev":[null,0.0,0.09,0.23,0.09,0.32]},"-13.0":{"resultant":[0.0,0.0,0.14,0.2,0.1,0.1],"r":[0.0,0.0,0.14,0.2,0.1,0.1],"theta":[229.0,229.0,274.0,229.0,229.0,229.0],"delta":[null,0.0,0.14,0.14,0.1,0.0],"sigma":[null,0.0,274.0,184.0,49.0,0.0],"nu":[0.0,0.0,0.15,0.12,0.11,0.0],"nu_prev":[null,0.0,0.0,0.15,0.12,0.11]}}},"polar_limit_data":{"-0.5":[null,null,null,null,null,null],"-1.0":[null,null,null,null,null,null],"-1.5":[null,null,null,null,null,null],"-2.0":[null,null,null,null,null,null],"-2.5":[null,null,null,null,null,null],"-3.0":[null,null,null,null,null,null],"-3.5":[null,null,null,null,null,null],"-4.0":[null,null,null,null,null,null],"-4.5":[null,null,null,null,null,null],"-5.0":[null,null,null,null,null,null],"-5.5":[null,null,null,null,null,null],"-6.0":[null,null,null,null,null,null],"-6.5":[null,null,null,null,null,null],"-7.0":[null,null,null,null,null,null],"-7.5":[null,null,null,null,null,null],"-8.0":[null,null,null,null,null,null],"-8.5":[null,null,null,null,null,null],"-9.0":[null,null,null,null,null,null],"-9.5":[null,null,null,null,null,null],"-10.0":[null,null,null,null,null,null],"-10.5":[null,null,null,null,null,null],"-11.0":[null,null,null,null,null,null],"-11.5":[null,null,null,null,null,null],"-12.0":[null,null,null,null,null,null],"-12.5":[null,null,null,null,null,null],"-13.0":[null,null,null,null,null,null]},"polar_trace_indices":{"limits":[19,25,31,37,43]},"polar_trace_slots":[{"history":14,"previous":15,"current":16,"increment_history":17,"increment":18,"limit":19},{"history":20,"previous":21,"current":22,"increment_history":23,"increment":24,"limit":25},{"history":26,"previous":27,"current":28,"increment_history":29,"increment":30,"limit":31},{"history":32,"previous":33,"current":34,"increment_history":35,"increment":36,"limit":37},{"history":38,"previous":39,"current":40,"increment_history":41,"increment":42,"limit":43}],"depth_selection_colors":{"-0.5":"#d62728","-1.0":"#1f77b4","-1.5":"#2ca02c","-2.0":"#ff7f0e","-2.5":"#9467bd","-3.0":"#8c564b","-3.5":"hsl(105.0, 65%, 45%)","-4.0":"hsl(242.6, 65%, 45%)","-4.5":"hsl(20.1, 65%, 45%)","-5.0":"hsl(157.6, 65%, 45%)","-5.5":"hsl(295.1, 65%, 45%)","-6.0":"hsl(72.6, 65%, 45%)","-6.5":"hsl(210.1, 65%, 45%)","-7.0":"hsl(347.6, 65%, 45%)","-7.5":"hsl(125.1, 65%, 45%)","-8.0":"hsl(262.6, 65%, 45%)","-8.5":"hsl(40.1, 65%, 45%)","-9.0":"hsl(177.6, 65%, 45%)","-9.5":"hsl(315.1, 65%, 45%)","-10.0":"hsl(92.7, 65%, 45%)","-10.5":"hsl(230.2, 65%, 45%)","-11.0":"hsl(7.7, 65%, 45%)","-11.5":"hsl(145.2, 65%, 45%)","-12.0":"hsl(282.7, 65%, 45%)","-12.5":"hsl(60.2, 65%, 45%)","-13.0":"hsl(197.7, 65%, 45%)"},"polar_max_scale":0.4695742752749559,"selected_profile_trace_index":13,"initial_selected_depth":"-11.0","initial_selected_depths":["-11.0"],"initial_date_index":5,"max_selected_depths":5},"width":1500,"height":900,"hovermode":"x","hoversubplots":"axis","updatemenus":[{"buttons":[{"args":[["2025-08-14T00:00:00"],{"mode":"immediate","frame":{"duration":0,"redraw":true},"transition":{"duration":0}}],"label":"\u23ee","method":"animate"},{"args":[null,{"fromcurrent":true,"frame":{"duration":500,"redraw":true},"transition":{"duration":0}}],"label":"\u25b6","method":"animate"},{"args":[[null],{"mode":"immediate","frame":{"duration":0,"redraw":false},"transition":{"duration":0}}],"label":"\u23f8","method":"animate"},{"args":[["2026-02-09T00:00:00"],{"mode":"immediate","frame":{"duration":0,"redraw":true},"transition":{"duration":0}}],"label":"\u23ed","method":"animate"},{"args":[{"visible":false,"showlegend":false},[7,8,9,10,11]],"label":"Clear depths","method":"restyle"}],"direction":"right","font":{"size":11},"pad":{"b":0,"l":0,"r":3,"t":0},"showactive":false,"type":"buttons","x":0.0,"xanchor":"left","y":-0.1,"yanchor":"middle"}]},                        {"responsive": true}                    ).then(function(){
+                            Plotly.addFrames('plotly_IVS-171', [{"data":[{"customdata":[[-13.0,0.0,0.0,0.0],[-12.5,0.0,0.0,0.0],[-12.0,0.0,0.0,0.0],[-11.5,0.0,0.0,0.0],[-11.0,0.0,0.0,0.0],[-10.5,0.0,0.0,0.0],[-10.0,0.0,0.0,0.0],[-9.5,0.0,0.0,0.0],[-9.0,0.0,0.0,0.0],[-8.5,0.0,0.0,0.0],[-8.0,0.0,0.0,0.0],[-7.5,0.0,0.0,0.0],[-7.0,0.0,0.0,0.0],[-6.5,0.0,0.0,0.0],[-6.0,0.0,0.0,0.0],[-5.5,0.0,0.0,0.0],[-5.0,0.0,0.0,0.0],[-4.5,0.0,0.0,0.0],[-4.0,0.0,0.0,0.0],[-3.5,0.0,0.0,0.0],[-3.0,0.0,0.0,0.0],[-2.5,0.0,0.0,0.0],[-2.0,0.0,0.0,0.0],[-1.5,0.0,0.0,0.0],[-1.0,0.0,0.0,0.0],[-0.5,0.0,0.0,0.0]],"x":{"dtype":"f8","bdata":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2025-08-14T00:00:00","2025-08-14T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 14.08.2025"}},"name":"2025-08-14T00:00:00","traces":[5,6,12]},{"data":[{"customdata":[[-13.0,0.0,0.0,0.0],[-12.5,0.1,0.1,0.09375],[-12.0,0.0,0.0,0.0],[-11.5,-0.1,-0.1,-0.09375],[-11.0,-0.1,-0.1,-0.09375],[-10.5,0.1,0.1,0.09375],[-10.0,-0.14142135623730953,-0.14142135623730953,-0.13258252147247768],[-9.5,-0.14142135623730953,-0.14142135623730953,-0.13258252147247768],[-9.0,0.1,0.1,0.09375],[-8.5,0.1,0.1,0.09375],[-8.0,0.1,0.1,0.09375],[-7.5,0.1,0.1,0.09375],[-7.0,0.1,0.1,0.09375],[-6.5,0.1,0.1,0.09375],[-6.0,0.2,0.2,0.1875],[-5.5,0.2,0.2,0.1875],[-5.0,0.2,0.2,0.1875],[-4.5,0.2,0.2,0.1875],[-4.0,0.2,0.2,0.1875],[-3.5,0.1,0.1,0.09375],[-3.0,0.0,0.0,0.0],[-2.5,0.0,0.0,0.0],[-2.0,0.0,0.0,0.0],[-1.5,0.1,0.1,0.09375],[-1.0,0.0,0.0,0.0],[-0.5,0.0,0.0,0.0]],"x":{"dtype":"f8","bdata":"AAAAAAAAAACamZmZmZm5PwAAAAAAAAAAmpmZmZmZub+amZmZmZm5v5qZmZmZmbk\u002fC2P\u002fURgawr8LY\u002f9RGBrCv5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZm5PwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJqZmZmZmbk\u002fAAAAAAAAAAAAAAAAAAAAAA=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2025-09-15T00:00:00","2025-09-15T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 15.09.2025"}},"name":"2025-09-15T00:00:00","traces":[5,6,12]},{"data":[{"customdata":[[-13.0,0.14142135623730953,0.14142135623730953,0.14629795472825122],[-12.5,0.2,0.223606797749979,0.2313173769827369],[-12.0,0.3,0.3,0.3103448275862069],[-11.5,0.31622776601683794,0.4123105625617661,0.4265281681673443],[-11.0,0.31622776601683794,0.4123105625617661,0.4265281681673443],[-10.5,0.2,0.223606797749979,0.2313173769827369],[-10.0,0.2,0.316227766016838,0.32713217174155657],[-9.5,0.2,0.316227766016838,0.32713217174155657],[-9.0,0.1,0.14142135623730953,0.14629795472825122],[-8.5,0.1,0.14142135623730953,0.14629795472825122],[-8.0,0.1,0.14142135623730953,0.14629795472825122],[-7.5,0.1,0.14142135623730953,0.14629795472825122],[-7.0,0.1,0.0,0.0],[-6.5,-0.14142135623730953,-0.1,-0.10344827586206898],[-6.0,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-5.5,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-5.0,-0.223606797749979,-0.1,-0.10344827586206898],[-4.5,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-4.0,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-3.5,-0.1,-0.14142135623730953,-0.14629795472825122],[-3.0,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-2.5,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-2.0,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-1.5,-0.14142135623730953,-0.223606797749979,-0.2313173769827369],[-1.0,-0.14142135623730953,-0.14142135623730953,-0.14629795472825122],[-0.5,0.1,0.1,0.10344827586206898]],"x":{"dtype":"f8","bdata":"C2P\u002fURgawj+amZmZmZnJPzMzMzMzM9M\u002fD0lIYhM91D8PSUhiEz3UP5qZmZmZmck\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5P5qZmZmZmbk\u002fmpmZmZmZuT8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5vwtj\u002f1EYGsK\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2025-10-14T00:00:00","2025-10-14T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 14.10.2025"}},"name":"2025-10-14T00:00:00","traces":[5,6,12]},{"data":[{"customdata":[[-13.0,0.2,0.14142135623730953,0.12478354962115548],[-12.5,0.3,0.09999999999999998,0.08823529411764705],[-12.0,0.31622776601683794,0.1,0.08823529411764705],[-11.5,0.36055512754639896,0.1,0.08823529411764705],[-11.0,0.36055512754639896,0.1,0.08823529411764705],[-10.5,0.28284271247461906,0.2,0.1764705882352941],[-10.0,0.223606797749979,0.1,0.08823529411764705],[-9.5,0.28284271247461906,0.2,0.1764705882352941],[-9.0,0.28284271247461906,0.223606797749979,0.19730011566174616],[-8.5,0.14142135623730953,0.1,0.08823529411764705],[-8.0,0.14142135623730953,0.1,0.08823529411764705],[-7.5,0.14142135623730953,0.1,0.08823529411764705],[-7.0,0.1,0.2,0.1764705882352941],[-6.5,-0.1,0.1,0.08823529411764705],[-6.0,-0.1,0.1,0.08823529411764705],[-5.5,-0.1,0.1,0.08823529411764705],[-5.0,-0.1,0.2,0.1764705882352941],[-4.5,-0.1,0.1,0.08823529411764705],[-4.0,-0.14142135623730953,0.2,0.1764705882352941],[-3.5,-0.14142135623730953,-0.1,-0.08823529411764705],[-3.0,-0.28284271247461906,-0.14142135623730953,-0.12478354962115548],[-2.5,-0.28284271247461906,-0.14142135623730953,-0.12478354962115548],[-2.0,-0.28284271247461906,-0.14142135623730953,-0.12478354962115548],[-1.5,-0.223606797749979,-0.1,-0.08823529411764705],[-1.0,-0.14142135623730953,0.0,0.0],[-0.5,0.1,0.0,0.0]],"x":{"dtype":"f8","bdata":"mpmZmZmZyT8zMzMzMzPTPw9JSGITPdQ\u002fkOFN0FUT1z+Q4U3QVRPXPwtj\u002f1EYGtI\u002f2u2\u002fxSWfzD8LY\u002f9RGBrSPwtj\u002f1EYGtI\u002fC2P\u002fURgawj8LY\u002f9RGBrCPwtj\u002f1EYGsI\u002fmpmZmZmZuT+amZmZmZm5v5qZmZmZmbm\u002fmpmZmZmZub+amZmZmZm5v5qZmZmZmbm\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGtK\u002fC2P\u002fURga0r8LY\u002f9RGBrSv9rtv8Uln8y\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2025-11-17T00:00:00","2025-11-17T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 17.11.2025"}},"name":"2025-11-17T00:00:00","traces":[5,6,12]},{"data":[{"customdata":[[-13.0,0.1,-0.1,-0.10714285714285715],[-12.5,0.4242640687119285,0.3,0.32142857142857145],[-12.0,0.36055512754639896,0.30000000000000004,0.3214285714285715],[-11.5,0.4123105625617661,0.316227766016838,0.3388154635894693],[-11.0,0.4123105625617661,0.316227766016838,0.3388154635894693],[-10.5,0.31622776601683794,0.31622776601683794,0.33881546358946923],[-10.0,0.31622776601683794,0.22360679774997896,0.23957871187497748],[-9.5,0.31622776601683794,0.31622776601683794,0.33881546358946923],[-9.0,0.223606797749979,-0.30000000000000004,-0.3214285714285715],[-8.5,0.223606797749979,0.223606797749979,0.23957871187497748],[-8.0,0.223606797749979,0.223606797749979,0.23957871187497748],[-7.5,0.1,-0.1,-0.10714285714285715],[-7.0,0.1,0.2,0.2142857142857143],[-6.5,0.1,0.14142135623730953,0.15152288168283162],[-6.0,-0.14142135623730953,-0.1,-0.10714285714285715],[-5.5,-0.1,0.0,0.0],[-5.0,-0.1,0.0,0.0],[-4.5,-0.1,0.0,0.0],[-4.0,-0.14142135623730953,0.0,0.0],[-3.5,-0.223606797749979,-0.1,-0.10714285714285715],[-3.0,-0.223606797749979,0.1,0.10714285714285715],[-2.5,-0.223606797749979,0.1,0.10714285714285715],[-2.0,-0.36055512754639896,-0.09999999999999998,-0.10714285714285711],[-1.5,-0.28284271247461906,-0.1,-0.10714285714285715],[-1.0,-0.14142135623730953,0.0,0.0],[-0.5,-0.223606797749979,-0.14142135623730953,-0.15152288168283162]],"x":{"dtype":"f8","bdata":"mpmZmZmZuT+PFP96JCfbP5DhTdBVE9c\u002fpuF\u002f10tj2j+m4X\u002fXS2PaPw9JSGITPdQ\u002fD0lIYhM91D8PSUhiEz3UP9rtv8Uln8w\u002f2u2\u002fxSWfzD\u002fa7b\u002fFJZ\u002fMP5qZmZmZmbk\u002fmpmZmZmZuT+amZmZmZm5Pwtj\u002f1EYGsK\u002fmpmZmZmZub+amZmZmZm5v5qZmZmZmbm\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMv9rtv8Uln8y\u002f2u2\u002fxSWfzL+Q4U3QVRPXvwtj\u002f1EYGtK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2025-12-15T00:00:00","2025-12-15T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 15.12.2025"}},"name":"2025-12-15T00:00:00","traces":[5,6,12]},{"data":[{"customdata":[[-13.0,0.1,0.0,0.0],[-12.5,0.3,-0.3,-0.16071428571428573],[-12.0,0.31622776601683794,-0.30000000000000004,-0.16071428571428575],[-11.5,0.447213595499958,0.30000000000000004,0.16071428571428575],[-11.0,0.447213595499958,0.30000000000000004,0.16071428571428575],[-10.5,0.31622776601683794,0.2,0.10714285714285715],[-10.0,0.2,-0.1414213562373095,-0.0757614408414158],[-9.5,0.31622776601683794,0.2,0.10714285714285715],[-9.0,0.223606797749979,0.2,0.10714285714285715],[-8.5,0.2,-0.1,-0.053571428571428575],[-8.0,0.2,-0.1,-0.053571428571428575],[-7.5,0.1,0.0,0.0],[-7.0,0.1,0.0,0.0],[-6.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-6.0,-0.14142135623730953,0.0,0.0],[-5.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-5.0,-0.14142135623730953,-0.1,-0.053571428571428575],[-4.5,-0.14142135623730953,-0.1,-0.053571428571428575],[-4.0,-0.1,0.1,0.053571428571428575],[-3.5,-0.14142135623730953,0.1,0.053571428571428575],[-3.0,-0.14142135623730953,0.1,0.053571428571428575],[-2.5,-0.14142135623730953,0.1,0.053571428571428575],[-2.0,-0.223606797749979,0.19999999999999998,0.10714285714285714],[-1.5,-0.14142135623730953,0.316227766016838,0.16940773179473465],[-1.0,-0.14142135623730953,0.2,0.10714285714285715],[-0.5,0.1,0.316227766016838,0.16940773179473465]],"x":{"dtype":"f8","bdata":"mpmZmZmZuT8zMzMzMzPTPw9JSGITPdQ\u002f2u2\u002fxSWf3D\u002fa7b\u002fFJZ\u002fcPw9JSGITPdQ\u002fmpmZmZmZyT8PSUhiEz3UP9rtv8Uln8w\u002fmpmZmZmZyT+amZmZmZnJP5qZmZmZmbk\u002fmpmZmZmZuT8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fmpmZmZmZub8LY\u002f9RGBrCvwtj\u002f1EYGsK\u002fC2P\u002fURgawr\u002fa7b\u002fFJZ\u002fMvwtj\u002f1EYGsK\u002fC2P\u002fURgawr+amZmZmZm5Pw=="},"y":{"dtype":"f8","bdata":"AAAAAAAAKsAAAAAAAAApwAAAAAAAACjAAAAAAAAAJ8AAAAAAAAAmwAAAAAAAACXAAAAAAAAAJMAAAAAAAAAjwAAAAAAAACLAAAAAAAAAIcAAAAAAAAAgwAAAAAAAAB7AAAAAAAAAHMAAAAAAAAAawAAAAAAAABjAAAAAAAAAFsAAAAAAAAAUwAAAAAAAABLAAAAAAAAAEMAAAAAAAAAMwAAAAAAAAAjAAAAAAAAABMAAAAAAAAAAwAAAAAAAAPi\u002fAAAAAAAA8L8AAAAAAADgvw=="},"type":"scatter"},{"x":[],"y":[],"type":"scatter"},{"x":["2026-02-09T00:00:00","2026-02-09T00:00:00"],"y":[-1.360555127546399,1.4472135954999579],"type":"scatter"}],"layout":{"title":{"text":"IVS-171 \u2014 09.02.2026"}},"name":"2026-02-09T00:00:00","traces":[5,6,12]}]);
+                        }).then(function(){
+                            
+(function () {
+    const divId = "plotly_IVS-171";
+    const gd = document.getElementById(divId);
+    if (!gd) return;
+    const shapePrefix = divId + "_selected_depth_";
+    const selectionPalette = ["#d62728", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd", "#8c564b"];
+    const meta = gd.layout.meta || {};
+    const baseAnnotationCount = meta.base_annotation_count || 0;
+    const frameAnchorArrows = meta.frame_anchor_arrows || {};
+    const baseAnnotations = (gd.layout.annotations || []).slice(0, baseAnnotationCount);
+    const polarData = meta.polar_data || {};
+    const polarDates = polarData.dates || [];
+    const polarSeries = polarData.by_depth || {};
+    const polarLimitData = meta.polar_limit_data || {};
+    const polarMaxScale = meta.polar_max_scale;
+    const polarTraceSlots = meta.polar_trace_slots || [];
+    const selectedDepthTraceIndices = meta.selected_depth_trace_indices || [];
+    const depthSelectionColors = meta.depth_selection_colors || {};
+    const selectedProfileTraceIndex = meta.selected_profile_trace_index;
+    const polarDepthKeys = polarData.depths || [];
+    const maxSelectedDepths = meta.max_selected_depths || 5;
+    let selectedDepths = (meta.initial_selected_depths || []).slice();
+    const depthLegendVisibility = {};
+    const depthKeyByTraceIndex = {};
+    let activeDateIndex = meta.initial_date_index;
+    let activeFrameName = polarDates[activeDateIndex];
+    let isUpdating = false;
+    let updateScheduled = false;
+    let polarStateVersion = 0;
+    let queuedPolarVersion = 0;
+    let queuedDateIndex = activeDateIndex;
+    let queuedFrameName = activeFrameName;
+    const limitTheta = Array.from({length: 181}, function (_, index) {
+        return index * 2;
+    });
+
+    const summary = document.createElement("section");
+    summary.id = divId + "_depth_summary";
+    summary.className = "plotly-depth-summary";
+    summary.innerHTML =
+        '<table><caption>Selected depths (maximum ' + maxSelectedDepths + ')</caption>' +
+        '<thead><tr>' +
+        '<th aria-label="Color"></th><th>Hl. [m]</th><th>R [mm]</th>' +
+        '<th>Az [°]</th><th>Δ [mm]</th><th>ς [°]</th>' +
+        '<th>ν [mm/mes.] / prev.</th></tr></thead>' +
+        '<tbody></tbody></table><div class="selection-status" ' +
+        'aria-live="polite"></div>';
+    summary.setAttribute("aria-label", "Selected depth values");
+    const container = document.createElement("div");
+    container.className = "plotly-preview-container";
+    gd.parentNode.insertBefore(container, gd);
+    container.appendChild(gd);
+    container.appendChild(summary);
+    function positionSummary() {
+        const layout = gd._fullLayout;
+        const size = layout && layout._size;
+        const polar = layout && layout.polar;
+        const polar2 = layout && layout.polar2;
+        if (!size || !polar || !polar2) return;
+        const leftDomain = Math.min(polar.domain.x[0], polar2.domain.x[0]);
+        const rightDomain = Math.max(polar.domain.x[1], polar2.domain.x[1]);
+        const lowerDomain = Math.min(polar.domain.y[0], polar2.domain.y[0]);
+        summary.style.left = (size.l + leftDomain * size.w) + "px";
+        summary.style.top =
+            (size.t + (1 - lowerDomain) * size.h + 8) + "px";
+        summary.style.width = ((rightDomain - leftDomain) * size.w) + "px";
+    }
+    gd.on("plotly_afterplot", positionSummary);
+    positionSummary();
+    const summaryBody = summary.querySelector("tbody");
+    const selectionStatus = summary.querySelector(".selection-status");
+
+    function nearestPolarDepth(y) {
+        const numericY = Number(y);
+        if (!Number.isFinite(numericY)) return null;
+        let nearest = null;
+        let nearestDistance = Infinity;
+        polarDepthKeys.forEach(function (depthKey) {
+            const distance = Math.abs(Number(depthKey) - numericY);
+            if (Number.isFinite(distance) && distance < nearestDistance) {
+                nearest = depthKey;
+                nearestDistance = distance;
+            }
+        });
+        return nearest;
+    }
+
+    function stateAt(depthKey, dateIndex) {
+        const series = polarSeries[depthKey];
+        if (!series || dateIndex < 0 || dateIndex >= polarDates.length) return null;
+        const magnitude = series.r[dateIndex];
+        const theta = series.theta[dateIndex];
+        const resultant = series.resultant[dateIndex];
+        if (magnitude === null || theta === null || resultant === null) return null;
+        const limits = polarLimitData[depthKey] || [];
+        let previousMagnitude = null;
+        let previousTheta = null;
+        for (let previousIndex = dateIndex - 1; previousIndex >= 0; previousIndex--) {
+            previousMagnitude = series.r[previousIndex];
+            previousTheta = series.theta[previousIndex];
+            if (previousMagnitude !== null && previousTheta !== null) break;
+            previousMagnitude = null;
+            previousTheta = null;
+        }
+        const incrementHistoryR = [];
+        const incrementHistoryTheta = [];
+        for (let historyIndex = 1; historyIndex <= dateIndex; historyIndex++) {
+            const historyDelta = series.delta[historyIndex];
+            const historySigma = series.sigma[historyIndex];
+            if (historyDelta !== null && historySigma !== null) {
+                incrementHistoryR.push(historyDelta);
+                incrementHistoryTheta.push(historySigma);
+            }
+        }
+        const historicalR = series.r.slice(0, dateIndex);
+        const historicalTheta = series.theta.slice(0, dateIndex);
+        const historyR = [];
+        const historyTheta = [];
+        historicalR.forEach(function (value, index) {
+            if (value !== null && historicalTheta[index] !== null) {
+                historyR.push(value);
+                historyTheta.push(historicalTheta[index]);
+            }
+        });
+        return {
+            depth: Number(depthKey),
+            resultant: resultant,
+            r: magnitude,
+            theta: theta,
+            previousR: previousMagnitude,
+            previousTheta: previousTheta,
+            delta: series.delta[dateIndex],
+            sigma: series.sigma[dateIndex],
+            nu: series.nu[dateIndex],
+            nuPrev: series.nu_prev[dateIndex],
+            limit: limits[dateIndex] === undefined ? null : limits[dateIndex],
+            incrementHistoryR: incrementHistoryR,
+            incrementHistoryTheta: incrementHistoryTheta,
+            historyR: historyR,
+            historyTheta: historyTheta
+        };
+    }
+
+    function selectedRows(dateIndex) {
+        return selectedDepths.slice().sort(function (a, b) {
+            return Number(b) - Number(a);
+        }).map(function (depthKey) {
+            const state = stateAt(depthKey, dateIndex);
+            if (!state) return null;
+            return {
+                depthKey: depthKey,
+                state: state,
+                color: depthSelectionColors[depthKey]
+            };
+        }).filter(function (row) {
+            return row !== null;
+        });
+    }
+
+    function renderSummaryTable(rows) {
+        const fragment = document.createDocumentFragment();
+        rows.forEach(function (row) {
+            const tr = document.createElement("tr");
+            const swatchCell = document.createElement("td");
+            const swatch = document.createElement("span");
+            swatch.className = "depth-color-swatch";
+            swatch.style.backgroundColor = row.color;
+            swatchCell.appendChild(swatch);
+            tr.appendChild(swatchCell);
+            [
+                row.state.depth.toFixed(1),
+                row.state.r.toFixed(2),
+                row.state.theta.toFixed(1),
+                row.state.delta === null ? "—" : row.state.delta.toFixed(2),
+                row.state.sigma === null ? "—" : row.state.sigma.toFixed(1),
+                row.state.nu === null ? "—" : row.state.nu.toFixed(2) +
+                    " / " + (row.state.nuPrev === null
+                        ? "—"
+                        : row.state.nuPrev.toFixed(2))
+            ].forEach(function (value) {
+                const td = document.createElement("td");
+                td.textContent = value;
+                tr.appendChild(td);
+            });
+            fragment.appendChild(tr);
+        });
+        summaryBody.replaceChildren(fragment);
+    }
+
+    function renderPolarState(dateIndex, frameName) {
+        const rows = selectedRows(dateIndex);
+        const traceIndices = [];
+        const visibility = [];
+        const thetaValues = [];
+        const radialValues = [];
+        const lineColors = [];
+        const markerColors = [];
+        const sortedDepths = selectedDepths.slice().sort(function (a, b) {
+            return Number(b) - Number(a);
+        });
+        const depthX = [];
+        const depthY = [];
+        const depthVisibility = [];
+        const depthShowlegend = [];
+        const depthColors = [];
+        const depthNames = [];
+        for (let slot = 0; slot < selectedDepthTraceIndices.length; slot++) {
+            const depthKey = sortedDepths[slot];
+            const traceIndex = selectedDepthTraceIndices[slot];
+            const series = depthKey ? polarSeries[depthKey] : null;
+            const color = depthKey
+                ? depthSelectionColors[depthKey]
+                : selectionPalette[slot % selectionPalette.length];
+            const hasDepthData = !!series && series.resultant.some(function (value) {
+                return value !== null;
+            });
+            depthKeyByTraceIndex[traceIndex] = depthKey || null;
+            if (
+                depthKey &&
+                !Object.prototype.hasOwnProperty.call(
+                    depthLegendVisibility,
+                    depthKey
+                )
+            ) {
+                const currentVisible = gd.data[traceIndex].visible;
+                depthLegendVisibility[depthKey] =
+                    currentVisible !== false && currentVisible !== "legendonly";
+            }
+            depthX.push(series ? polarDates : []);
+            depthY.push(series ? series.resultant : []);
+            depthVisibility.push(
+                !hasDepthData
+                    ? false
+                    : depthLegendVisibility[depthKey] === false
+                        ? "legendonly"
+                        : true
+            );
+            depthShowlegend.push(hasDepthData);
+            depthColors.push(color);
+            depthNames.push(
+                depthKey ? "Hl. " + Number(depthKey).toFixed(1) + " m"
+                    : "Selected depth slot " + (slot + 1)
+            );
+        }
+        for (let slot = 0; slot < polarTraceSlots.length; slot++) {
+            const row = rows[slot];
+            const state = row && row.state;
+            const color = row
+                ? row.color
+                : selectionPalette[slot % selectionPalette.length];
+            const indices = polarTraceSlots[slot];
+            const hasPrevious = !!state &&
+                state.previousR !== null && state.previousTheta !== null;
+            const hasIncrement = !!state &&
+                state.delta !== null && state.sigma !== null;
+            const hasIncrementHistory = !!state &&
+                state.incrementHistoryR.length > 0;
+            const hasLimit = !!state && state.limit !== null;
+            traceIndices.push(
+                indices.history,
+                indices.previous,
+                indices.current,
+                indices.increment_history,
+                indices.increment,
+                indices.limit
+            );
+            visibility.push(
+                !!state,
+                hasPrevious,
+                !!state,
+                hasIncrementHistory,
+                hasIncrement,
+                hasLimit
+            );
+            thetaValues.push(
+                state ? state.historyTheta : [],
+                hasPrevious ? [0, state.previousTheta] : [],
+                state ? [state.theta] : [],
+                hasIncrementHistory ? state.incrementHistoryTheta : [],
+                hasIncrement ? [0, state.sigma] : [],
+                hasLimit ? limitTheta : []
+            );
+            radialValues.push(
+                state ? state.historyR : [],
+                hasPrevious ? [0, state.previousR] : [],
+                state ? [state.r] : [],
+                hasIncrementHistory ? state.incrementHistoryR : [],
+                hasIncrement ? [0, state.delta] : [],
+                hasLimit ? limitTheta.map(function () { return state.limit; }) : []
+            );
+            lineColors.push(
+                color,
+                "rgba(130,130,130,0.85)",
+                color,
+                "rgba(130,130,130,0.45)",
+                color,
+                "blue"
+            );
+            markerColors.push(
+                color,
+                "rgba(130,130,130,0.85)",
+                color,
+                "rgba(130,130,130,0.45)",
+                color,
+                "blue"
+            );
+        }
+        const polarRestyle = Plotly.restyle(gd, {
+            visible: visibility,
+            theta: thetaValues,
+            r: radialValues,
+            "line.color": lineColors,
+            "marker.color": markerColors
+        }, traceIndices);
+        const depthRestyle = Plotly.restyle(gd, {
+            x: depthX,
+            y: depthY,
+            visible: depthVisibility,
+            showlegend: depthShowlegend,
+            "line.color": depthColors,
+            name: depthNames
+        }, selectedDepthTraceIndices);
+
+        const markerRestyle = Plotly.restyle(gd, {
+            x: [rows.map(function (row) { return row.state.resultant; })],
+            y: [rows.map(function (row) { return row.state.depth; })],
+            "marker.color": [rows.map(function (row) { return row.color; })]
+        }, [selectedProfileTraceIndex]);
+        renderSummaryTable(rows);
+
+        let maxIncrement = 0;
+        rows.forEach(function (row) {
+            row.state.incrementHistoryR.forEach(function (value) {
+                maxIncrement = Math.max(maxIncrement, value);
+            });
+            if (row.state.delta !== null) {
+                maxIncrement = Math.max(maxIncrement, row.state.delta);
+            }
+        });
+        const relayout = Plotly.relayout(gd, {
+            annotations: baseAnnotations.concat(frameAnchorArrows[frameName] || []),
+            "polar.radialaxis.range": [0, polarMaxScale],
+            "polar2.radialaxis.range": [0, Math.max(maxIncrement * 1.35, 0.05)]
+        });
+        return Promise.all([
+            polarRestyle,
+            depthRestyle,
+            markerRestyle,
+            relayout
+        ]);
+    }
+
+    function flushPolarUpdate() {
+        if (updateScheduled || isUpdating) return;
+        updateScheduled = true;
+        requestAnimationFrame(function () {
+            updateScheduled = false;
+            isUpdating = true;
+            const dateIndex = queuedDateIndex;
+            const frameName = queuedFrameName;
+            const version = queuedPolarVersion;
+            let update;
+            try {
+                update = renderPolarState(dateIndex, frameName);
+            } catch (error) {
+                isUpdating = false;
+                throw error;
+            }
+            update.then(function () {
+                isUpdating = false;
+                if (queuedPolarVersion !== version) {
+                    flushPolarUpdate();
+                }
+            }, function (error) {
+                isUpdating = false;
+                console.error("Interactive polar update failed:", error);
+                if (queuedPolarVersion !== version) {
+                    flushPolarUpdate();
+                }
+            });
+        });
+    }
+
+    function schedulePolarUpdate(dateIndex, frameName) {
+        queuedDateIndex = dateIndex;
+        queuedFrameName = frameName;
+        queuedPolarVersion = ++polarStateVersion;
+        flushPolarUpdate();
+    }
+
+    function togglePolarDepth(y) {
+        const nearestDepth = nearestPolarDepth(y);
+        if (nearestDepth === null) return null;
+        const selectedIndex = selectedDepths.indexOf(nearestDepth);
+        if (selectedIndex !== -1) {
+            if (selectedDepths.length === 1) return nearestDepth;
+            selectedDepths.splice(selectedIndex, 1);
+            selectionStatus.textContent = "";
+        } else {
+            if (selectedDepths.length >= maxSelectedDepths) {
+                selectedDepths.shift();
+                selectionStatus.textContent =
+                    "Oldest depth removed; maximum " + maxSelectedDepths + " selected.";
+            } else {
+                selectionStatus.textContent = "";
+            }
+            if (
+                !Object.prototype.hasOwnProperty.call(
+                    depthLegendVisibility,
+                    nearestDepth
+                )
+            ) {
+                depthLegendVisibility[nearestDepth] = true;
+            }
+            selectedDepths.push(nearestDepth);
+        }
+        syncDepthShapes();
+        schedulePolarUpdate(activeDateIndex, activeFrameName);
+        return nearestDepth;
+    }
+
+    function syncDepthShapes() {
+        const shapes = (gd.layout.shapes || []).filter(function (shape) {
+            return !String(shape.name || "").startsWith(shapePrefix);
+        });
+        selectedDepths.forEach(function (depthKey) {
+            const depth = Number(depthKey);
+            if (!Number.isFinite(depth)) return;
+            shapes.push({
+                type: "line",
+                xref: "x domain",
+                yref: "y",
+                x0: 0,
+                x1: 1,
+                y0: depth,
+                y1: depth,
+                line: {
+                    color: depthSelectionColors[depthKey],
+                    width: 1.5,
+                    dash: "dash"
+                },
+                name: shapePrefix + depthKey
+            });
+        });
+        Plotly.relayout(gd, {shapes: shapes, "yaxis2.autorange": true});
+    }
+
+    function clearDepths() {
+        selectedDepths = [];
+        selectionStatus.textContent = "";
+        syncDepthShapes();
+        schedulePolarUpdate(activeDateIndex, activeFrameName);
+    }
+
+    gd.on("plotly_legendclick", function (event) {
+        const traceIndex = event && event.curveNumber;
+        const depthKey = depthKeyByTraceIndex[traceIndex];
+        if (!depthKey) return;
+        const trace = gd.data[traceIndex];
+        const currentlyVisible =
+            trace.visible !== false && trace.visible !== "legendonly";
+        depthLegendVisibility[depthKey] = !currentlyVisible;
+    });
+
+    gd.on("plotly_legenddoubleclick", function () {
+        requestAnimationFrame(function () {
+            selectedDepthTraceIndices.forEach(function (traceIndex) {
+                const depthKey = depthKeyByTraceIndex[traceIndex];
+                if (!depthKey) return;
+                const trace = gd.data[traceIndex];
+                depthLegendVisibility[depthKey] =
+                    trace.visible !== false && trace.visible !== "legendonly";
+            });
+        });
+    });
+
+    let hoverFrameSerial = 0;
+    function showFrameHover(frameName) {
+        if (!frameName) return;
+        const frameDate = String(frameName).slice(0, 10);
+        const hoverPoints = [];
+        gd.data.forEach(function (trace, idx) {
+            if (
+                trace.visible === false ||
+                trace.visible === "legendonly" ||
+                trace.hoverinfo === "skip" ||
+                trace.xaxis !== "x2"
+            ) return;
+            const pointNumber = trace.x.findIndex(function (xVal) {
+                return String(xVal).slice(0, 10) === frameDate;
+            });
+            if (pointNumber !== -1) {
+                hoverPoints.push({curveNumber: idx, pointNumber: pointNumber});
+            }
+        });
+        if (hoverPoints.length) {
+            const frameSerial = ++hoverFrameSerial;
+            requestAnimationFrame(function () {
+                if (frameSerial !== hoverFrameSerial) return;
+                try {
+                    Plotly.Fx.hover(gd, hoverPoints, ["x2y2", "x2y3"]);
+                } catch (_) {
+                    // Rapid frame changes can invalidate hover points mid-update.
+                }
+            });
+        }
+    }
+
+    gd.on("plotly_animatingframe", function (event) {
+        const frameName = event && (
+            event.name || (event.frame && event.frame.name)
+        );
+        if (!frameName) return;
+        activeFrameName = frameName;
+        let dateIndex = polarDates.indexOf(frameName);
+        if (dateIndex === -1) {
+            const frameDate = String(frameName).slice(0, 10);
+            dateIndex = polarDates.findIndex(function (date) {
+                return date.slice(0, 10) === frameDate;
+            });
+        }
+        if (dateIndex !== -1) {
+            activeDateIndex = dateIndex;
+            schedulePolarUpdate(dateIndex, frameName);
+        }
+        showFrameHover(frameName);
+    });
+
+    gd.addEventListener("click", function (event) {
+        const fullLayout = gd._fullLayout;
+        if (!fullLayout || !fullLayout.xaxis || !fullLayout.yaxis) return;
+        const rect = gd.getBoundingClientRect();
+        const relX = event.clientX - rect.left;
+        const relY = event.clientY - rect.top;
+
+        const xaxis2 = fullLayout.xaxis2;
+        const yaxis2 = fullLayout.yaxis2;
+        const yaxis3 = fullLayout.yaxis3;
+        if (xaxis2 && yaxis2) {
+            const insideXaxis2 =
+                relX >= xaxis2._offset &&
+                relX <= xaxis2._offset + xaxis2._length;
+            const insideTimePlot =
+                (relY >= yaxis2._offset &&
+                    relY <= yaxis2._offset + yaxis2._length) ||
+                (yaxis3 &&
+                    relY >= yaxis3._offset &&
+                    relY <= yaxis3._offset + yaxis3._length);
+            if (insideXaxis2 && insideTimePlot) {
+                const clickedDate = xaxis2.p2d(relX - xaxis2._offset);
+                const clickedMillis = new Date(clickedDate).getTime();
+                if (!Number.isFinite(clickedMillis)) return;
+                const frames =
+                    (gd._transitionData && gd._transitionData._frames) || [];
+                let closestFrame = null;
+                let closestDistance = Infinity;
+                frames.forEach(function (frame) {
+                    const frameMillis = new Date(frame.name).getTime();
+                    const distance = Math.abs(frameMillis - clickedMillis);
+                    if (Number.isFinite(distance) && distance < closestDistance) {
+                        closestFrame = frame;
+                        closestDistance = distance;
+                    }
+                });
+                if (closestFrame) {
+                    Plotly.animate(gd, [closestFrame.name], {
+                        mode: "immediate",
+                        frame: {duration: 0, redraw: true},
+                        transition: {duration: 0}
+                    });
+                }
+                return;
+            }
+        }
+
+        const xaxis = fullLayout.xaxis;
+        const yaxis = fullLayout.yaxis;
+        if (
+            relX < xaxis._offset ||
+            relX > xaxis._offset + xaxis._length ||
+            relY < yaxis._offset ||
+            relY > yaxis._offset + yaxis._length
+        ) return;
+        const depth = yaxis.p2d(relY - yaxis._offset);
+        if (!Number.isFinite(depth)) return;
+        togglePolarDepth(depth);
+    });
+
+    gd.on("plotly_buttonclicked", function (event) {
+        if (event.button && event.button.label === "Clear depths") clearDepths();
+    });
+
+    schedulePolarUpdate(activeDateIndex, activeFrameName);
+})();
+
+                        })                };            </script>        </div>
+</body>
+</html>
